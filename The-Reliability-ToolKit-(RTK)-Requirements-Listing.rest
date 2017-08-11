@@ -722,7 +722,6 @@ Quality Control
          * __email__ = <AUTHOR EMAIL>
          * __organization__ = 'ReliaQual Associates, LLC'
          * __copyright__ = '2007 - 2017 Andrew "weibullguy" Rowland'
-
      #. Each Python source file that will present textual information to the 
         user shall import **gettext** and assign the gettext() method to the
         underscore character::
