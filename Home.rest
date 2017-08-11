@@ -40,3 +40,1386 @@ module in the actual source code.  For example:
     * <module> would be replaced by revision (_dtc_<module> -> _dtc_revision)
 
 A brief description of the RTK modules follows.
+
+Revision
+-------------------------------------------------------------------------------
+The Revision module provides the "umbrella" under which all other modules are
+collected.  As such, every RTK Program must have at least one revision.  In
+fact, the Revision module is the only required RTK module.
+
+**Revision** may not be the vernacular for a particular industry.  A revision 
+could be a model year, a variant, a configuration, or any other term used to 
+represent a baseline system (Revision 0) and it's subsequent variations over 
+time.  Some examples of how the revision concept might be used for different 
+systems are shown in the table below.
+
++----------------------+----------------------------+
+|        System        |                            |
+|     (RTK Program)    |  Revision                  |
++======================+============================+
+| F150                 | Model Year 2010            |
+|                      | Model Year 2011            |
+|                      | Model Year 2012            |
+|                      | et cetera                  |
++----------------------+----------------------------+
+| Stryker Combat       | Infantry Carrier Vehicle   |
+| Vehicle              | Mobile Gun System          |
+|                      | Commander's Vehicle        |
+|                      | Medical Evacuation Vehicle |
+|                      | et cetera                  |
++----------------------+----------------------------+
+| ROG Maximus          | Hero                       |
+| Motherboard          | Formula                    |
+|                      | Code                       |
+|                      | Alpha                      |
++----------------------+----------------------------+
+| Linux Kernel         | 2.6.2                      |
+|                      | 2.6.4                      |
+|                      | 2.6.6                      |
+|                      | et cetera                  |
++----------------------+----------------------------+
+
+Thus, Ford could have a single RTK Program database for the F150 with one
+revision for each model year.  Conversely, Ford could choose to have a separate
+RTK Program database for each model year with a single revision.  There are a 
+number of options for organizing the different variations in a product.  The
+key concept, regardless of how one chooses to organize, is that the remaining
+modules' content is specific to the Revision those modules are associated with.
+
+Function
+-------------------------------------------------------------------------------
+The Function module is not required for a RTK Program.  If used, the Function
+module describes the required functionality of the system under development.
+Functions are qualitative engineering statements of what the system under 
+development is supposed to do.
+
+Specification
+-------------------------------------------------------------------------------
+The Specification module is not required for a RTK Program.  If used, the 
+Specification module documents and analyzes the specifications for the system
+under development.  Unlike Functions, Specifications are quantitative
+engineering statements of what the system under development is supposed to do.
+
+Hardware
+-------------------------------------------------------------------------------
+The Hardware module is not required for a RTK Program.  If used, the Hardware
+module documents 
+
+Software
+-------------------------------------------------------------------------------
+The Software module is not required for a RTK Program.
+
+Testing
+-------------------------------------------------------------------------------
+The Testing module is not required for a RTK Program.
+
+Validation
+-------------------------------------------------------------------------------
+The Validation module is not required for a RTK Program.
+
+Incident
+-------------------------------------------------------------------------------
+The Incident module is not required for a RTK Program.
+
+Survival
+-------------------------------------------------------------------------------
+The Survival module is not required for a RTK Program.
+
+
+*******************************************************************************
+A Brief History of RTK
+*******************************************************************************
+
+The author and copyright holder of RTK, Doyle Rowland, is a practicing 
+Reliability and Safety Engineer.  He has 20+ years of experience operating,
+maintaining, and designing complex, highly reliable systems.  Mr. Rowland's 
+short resume follows:
+
+    * Job Experience:
+        * 1990 - 1996: Reactor Operator in the United States Navy.  Served 
+                       aboard the U.S.S. Phoenix, SSN-702 
+        * 1996 - 1999: Electrical Technician at Graphics Packaging, Inc.
+        * 1999 - 2008: Systems Engineer at Donald. C. Cook Nuclear Plant
+        * 2008 - 2010: Reliability and Safety Engineer at General Electric 
+                       Aviation
+        * 2010 - 2011: Reliability and Safety Engineer at General Dynamics Land
+                       Systems
+        * 2011 - Present: Consulting Reliability and Safety Engineer
+    * Education:
+        * 1996 - 1999: Bachelor of Science, Electrical Engineering
+        * 2004 - 2006: Master of Science, Statistics
+
+In his roles as Systems, Reliability, and Safety Engineer, Mr. Rowland has 
+used the PTC and ReliaSoft tools.  While these tools support the majority of 
+RAMS analyses, they have two shortcomings.  First, not all analyses are 
+supported.  Unsupported analyses are, therefore, typically performed using
+spreadsheets.  Second, none of the proprietary applications are available for
+Linux.
+
+It was the first problem that gave genesis to RTK.  Mr. Rowland is a believer
+that engineering by spreadsheets and presentations is sloppy and error-prone.
+See page 191 of the `Columbia Accident Investigation Board Final Report 
+<http://s3.amazonaws.com/akamai.netstorage/anon.nasa-global/CAIB/CAIB_medres_full.pdf>`_
+for a discussion of engineering by viewgrpahs.  While spreadsheets are easy to 
+use, they are the incorrect tool for storing data; data should be stored in a 
+database.  To address this problem, Mr. Rowland began creating databases and 
+user-interfaces to perform the analyses typically performed with spreadsheets.
+
+Because Mr. Rowland is an avid Linux user, he created these database solutions
+on Linux, porting them to Windows as necessary.  After a couple of years 
+creating these applets, Mr. Rowland combined them together into a single 
+application with a single database.  In the process of combining these applets,
+Mr. Rowland realized he could add the other analyses provided by the 
+proprietary applications and the result would be a RAMS toolkit that ran on
+Linux.  Thus, problem two would be solved.
+
+That was 2007 and Mr. Rowland has been banging away at his keyboard ever since.
+By no means a Pythonista, Mr. Rowland is continually learning more about 
+software development and programming, improving the RTK codebase as he gets 
+smarter.
+
+
+*******************************************************************************
+Requirements
+*******************************************************************************
+
+To use RTK, the following Python packages must be installed and available in 
+your PYTHON_PATH:
+
+    * lifelines
+    * lxml
+    * matplotlib==1.4.3
+    * numpy
+    * pandas
+    * pygtk
+    * pypubsub==3.3.0
+    * scipy
+    * sqlalchemy
+    * sqlalchemy_utils
+    * statsmodels
+    * treelib
+    * xlrd
+    * xlwt
+
+See requirements.txt in the root directory for the most up to date list of 
+required packages.
+
+*******************************************************************************
+Roadmap for RTK
+*******************************************************************************
+
+Release 1.0.0
+===============================================================================
+
+In it's present state, RTK is considered beta software.  Release 1.0.0 is
+currently scheduled for release on January 1, 2018.  This first public release
+will provide the following functionality:
+
+    * Function Module
+        * Functional decomposition
+        * Functional FMEA
+        * Reliability analysis of system functions
+        * Hardware/Function matrix
+        * Software/Function matrix
+        * Development Testing/Function matrix
+    * Requirements Module
+        * Stakeholder input prioritization
+        * Requirement development
+        * Analysis of requirement for clarity, completeness, consistency, and
+          verifiability
+    * Hardware Module
+        * Reliability allocation
+            * Equal apportionment
+            * AGREE apportionment
+            * ARINC apportionment
+            * Feasibility of Objectives
+        * Hazards analysis
+        * Hardware reliability predictions using various methods
+            * Similar item analysis
+            * MIL-HDBK-217FN2 parts count
+            * MIL-HDBK-217FN2 parts stress
+            * NSWC-11
+        * (D)FMEA/FMECA
+            * RPN
+            * MIL-STD-1629A, Task 102
+        * Physics of failure analysis
+    * Software Module
+        * Risk analysis
+        * Test planning
+        * Reliability estimation
+    * Test Module
+        * Reliability growth
+            * Planning
+            * Feasibility
+            * Assessment
+    * Validation Module
+        * Task description
+        * Task acceptance value(s)
+        * Task time
+        * Task cost
+        * Overall validation plan time/cost estimates
+    * Incidents Module
+        * Incident description
+        * Incident chargeability
+        * Incident analysis
+        * Corrective action tracking
+    * Survival Analysis Module
+        * Non-Parametric Methods
+            * Kaplan-Meier (product limit)
+            * Mean Cumulative Function (MCF)
+        * Parametric Methods
+            * NHPP - Power Law
+            * NHPP - LogLinear
+            * Exponential
+            * LogNormal
+            * Normal
+            * Weibull
+        * Fitting Methods
+            * Maximum Likelihood Estimates
+            * Regression
+        * One- and two-sided confidence bounds
+            * Crow (NHPP only)
+            * Duane (NHPP only)
+            * Fisher Matrix
+            * Likelihood
+
+Release 1.1.0
+===============================================================================
+
+Release 1.1.0, currently scheduled for April 1, 2018, will add the following
+functionality:
+
+    * RTK
+        * MySQL/MariaDB support
+    * Hardware Module
+        * Reliability Centered Maintenance (RCM)
+
+Release 1.2.0
+===============================================================================
+
+Release 1.2.0, currently scheduled for July 1, 2018, will add the following
+functionality:
+
+    * Test Module
+        * Accelerated Life Test (ALT)
+            * Planning
+            * Feasibility
+            * Assessment
+    * Survival Analysis Module
+        * Parametric Methods
+            * WeiBayes
+        * One- and two-sided confidence bounds
+            * Bootstrap
+
+Release 1.3.0
+===============================================================================
+
+Release 1.3.0, currently scheduled for October 1, 2018, will add the following
+functionality:
+
+    * Hardware Module
+        * PFMEA
+    * Test Module
+        * Environmental Stress Screening (ESS)
+            * Planning
+            * Feasibility
+            * Assessment
+
+Release 1.4.0
+===============================================================================
+
+Release 1.4.0, currently scheduled for January 1, 2019, will add the following
+functionality:
+
+    * Test Module
+        * Highly Accelerated Lift Test/Highly Accelerated Stress Screening 
+          (HALT/HASS)
+            * Planning
+            * Feasibility
+            * Assessment
+
+Release 1.5.0
+===============================================================================
+
+Release 1.5.0, currently scheduled for April 1, 2019, will add the following
+functionality:
+
+    * Test Module
+        * Reliability Demonstration/Qualification Test (RDT/RQT)
+            * Planning
+            * Feasibility
+            * Assessment
+        * Production Reliability Assessment Test (PRAT)
+            * Planning
+            * Feasibility
+            * Assessment
+
+Release 1.6.0
+===============================================================================
+
+Release 1.6.0, currently scheduled for July 1, 2019, will add the following
+functionality:
+
+    * Cost Analysis Module (NEW!)
+        * Internal rate of return (IRR)
+        * Net present value (NPV)
+        * Future value (FV)
+        * Payback
+    * Hardware Module
+        * Robust design
+
+Release 2.0.0
+===============================================================================
+
+Release 2.0.0, the first major upgrade, currently has no scheduled release 
+date.  The planned additions for release 2.0.0 are graphical analyses.  These
+include:
+
+    * RTK
+        * Single Window Interface (SWI)
+    * Requirements module
+        * House of Quality
+    * Hardware Module
+        * Reliability block diagrams (RBD)
+        * Fault tree analysis (FTA)
+        * Markov analysis
+
+Reliability block diagrams and fault tree analysis are the top priority 
+graphical analyses.  Others will be included as time permits or will be added
+in subsequent releases.
+
+Beyond Release 2.0.0
+===============================================================================
+
+Longer term 
+
+    * Provide GUI's for different toolkits.
+        * Qt
+        * wxWidgets
+    * Additional database support.
+        * Postgresql
+        * Oracle
+        * SQL Server
+        * HDF5
+
+###############################################################################
+Part 2: The Reliability ToolKit (RTK) Coding and Naming Conventions
+###############################################################################
+
+*******************************************************************************
+Coding Conventions
+*******************************************************************************
+
+The Reliability ToolKit (RTK) follows the coding conventions outlined in PEP8
+and PEP257 for docstrings to the maximum extent possible.  While this is the 
+coding convention for RTK, there are still violations in the source files.  
+Every attempt should be made to correct these existing violations whenever a 
+file is being modified for another reason.  However, it is not necessary to 
+fix these in a source file if coding convention violations are the only thing 
+needing changed.
+
+Refer to PEP8 and PEP257 for detailed discussions of the coding conventions 
+used by RTK.
+
+*******************************************************************************
+Naming Conventions
+*******************************************************************************
+
+The Reliability ToolKit (RTK) follows the naming conventions outlined in PEP8
+to the maximum extent possible.  While this is the naming convention for RTK, 
+there are still violations in the source files.  Every attempt should be made 
+to correct these existing violations whenever a file is being modified for 
+another reason.  However, it is not necessary to fix these in a source file if 
+naming convention violations are the only thing needing changed.
+
+Refer to PEP8 for detailed discussions of the naming conventions used by RTK.  
+
+###############################################################################
+Part 3: The Reliability ToolKit (RTK) Architecture
+###############################################################################
+
+As discussed in :ref:`_module_list` Part 1, the Reliability ToolKit (RTK) is 
+based on the concept of modules.  Each of these modules, as well as the overall
+RTK application, is built using the model, view, controller (MVC) architecture.
+
+The view component of the MVC is, currently, a Multi-Window Interface (MWI) 
+graphical user interface (GUI).  These three windows are referred to as the 
+ListBook, ModuleBook, and WorkBook.  Each RTK module then provides a ListView,
+ModuleView, and WorkView to embed in the associated Book.
+
+*******************************************************************************
+Model, View, Controller (MVC)
+*******************************************************************************
+
+As mentioned, the Reliability ToolKit (RTK) uses a model, view, controller 
+(MVC) architecture.  Every RTK module has each of these three parts; the view 
+component may consist of one or more ListView, one ModuleView, and up to one 
+WorkView for a single RTK module.
+
+The package `pypubsub <https://pypi.python.org/pypi/PyPubSub/3.3.0>`_ is used
+to communicate actions from the data model to the data view, bypassing the data
+controller.  That is, the data controller is primarily focused on sending user
+requests to the data model for processing.
+
+Using the MVC architecture as the generic structure of each RTK module, 
+including the overall application itself, allows new modules to be added with 
+relative ease.  This also requires each component to have some generic methods 
+and to perform certain actions.  Each of the components is described in the 
+following sections.
+
+rtk
+    |
+    |_ function
+    |    |_ __init__.py
+    |    |_ Function.py
+    |    |    + Model()
+    |    |    + Function()
+    |_ gui
+    |    |_ __init__.py
+    |    |_ gtk
+    |    |    |_ __init__.py
+    |    |    |_ listviews
+    |    |    |    |_ __init__.py
+    |    |    |    |_ Revision.py
+    |    |    |_ moduleviews
+    |    |    |    |_ __init__.py
+    |    |    |    |_ Revision.py
+    |    |    |_ mwi
+    |    |    |    |_ __init__.py
+    |    |    |    |_ ListBook.py
+    |    |    |    |_ ModuleBook.py
+    |    |    |    |_ WorkBook.py
+    |    |    |_ workviews
+    |    |    |    |_ __init__.py
+    |    |    |    |_ Revision.py
+    |_ revision
+    |    |_ __init__.py
+    |    |_ Revision.py
+    |    |    + Model()
+    |    |    + Revision()
+
+Model
+===============================================================================
+
+See the file ModelTemplate.py in the devtools directory for the model template.
+
+Controller
+===============================================================================
+
+See the file ControllerTemplate.py in the devtools directory for the controller
+template.
+
+View
+===============================================================================
+
+ListBook
+-------------------------------------------------------------------------------
+
+See the file ListBookTemplate.py in the devtools directory for the ListBook
+template.
+
+ListViews
+-------------------------------------------------------------------------------
+
+See the file ListViewTemplate.py in the devtools directory for the ListView
+template.
+
+ModuleBook
+-------------------------------------------------------------------------------
+
+See the file ModuleBookTemplate.py in the devtools directory for the ModuleBook
+template.
+
+Moduleviews
+-------------------------------------------------------------------------------
+
+See the file ModuleViewTemplate.py in the devtools directory for the ModuleView
+template.
+
+WorkBook
+-------------------------------------------------------------------------------
+
+See the file WorkBookTemplate.py in the devtools directory for the WorkBook
+template.
+
+Workview
+-------------------------------------------------------------------------------
+
+See the file WorkViewTemplate.py in the devtools directory for the WorkView
+template.
+
+Assistants
+-------------------------------------------------------------------------------
+
+In addition to the three views associated with each RTK module, there may also
+be an Assistant package.  The assistant package should contain helper classes
+and functions for the RTK module.  Possible assistant classes that should be
+provided for an RTK module are:
+
+    * Add<Module> to assist in adding a new RTK<Module> record to the open RTK
+      program database.
+    * Import<Module> to assist in importing <MODULE> record information from
+      an external file.  These should support, at minimum, delimited text
+      files (*.csv), flat text files (*.txt or other extension), Excel files
+      (*.xls, *.xlsx), and OpenOffice/LibreOffice files (*.ods).
+    * Export<Module> to assist in exporting <MODULE> record information to an
+      external file.  These should support, at minimum, delimited text
+      files (*.csv), flat text files (*.txt or other extension), Excel files
+      (*.xls, *.xlsx), and OpenOffice/LibreOffice files (*.ods).
+
+An Assistant package may have more than one assistant class.
+
+See the file AssistantTemplate.py in the devtools directory for the Assistant
+classes and methods templates.
+
+*******************************************************************************
+RTK Database Design
+*******************************************************************************
+
+RTK uses SQLAlchemy to represent objects in both the RTK Common database and in
+RTK Program databases.  See the file RTKTableTemplate.py in the devtools 
+directory for the RTK<Table> template.
+
+###############################################################################
+Part 4: The Reliability ToolKit (RTK) Requirements Listing
+###############################################################################
+
+*******************************************************************************
+Application Functionality
+*******************************************************************************
+
+#. The Reliability ToolKit (RTK) shall provide the following functionality:
+
+   #. Revision
+
+   #. Function
+
+   #. Specification
+
+      #. The Specification module shall provide a means to capture stakeholder
+         inputs (i.e., customer requirements).
+      #. The Specification module shall provide a means to prioritize 
+         stakeholder inputs.
+
+         #. House of Quality may be supported.
+
+      #. The Specification module shall provided the ability to perform
+         requirements analysis.
+
+   #. Hardware
+
+      #. The Hardware module shall provide the ability to perform RAMS 
+         analyses:
+
+         #. Reliability allocation and apportionment shall be supported.
+
+            #. Equal apportionment shall be supported.
+            #. AGREE apportionment shall be supported.
+            #. ARINC apportionment shall be supported.
+            #. Feasibility of Objectives shall be supported.
+
+         #. Hazards analysis shall be supported.
+         #. Reliability predictions/assessments shall be supported.
+
+            #. Similar item analysis shall be supported.
+            #. MIL-HDBK-217F, Notice 2 Parts Count shall be supported.
+            #. MIL-HDBK-217F, Notice 2 Parts Stress shall be supported.
+            #. NSWC-11 (Mechanical) shall be supported.
+            #. User-specified hazard rate shall be supported.
+            #. User-specified mean time between failure (MTBF) shall be 
+               supported.
+            #. Parametric statistical distribution at time (T) shall be 
+               supported.
+            #. An RTK Program shall support mixing of these methodologies.
+ 
+         #. (Design) Failure Mode and Effects Analysis shall be supported.
+         #. Criticality Analysis (FMECA) shall be supported.
+
+            #. MIL-STD-1629A, Task 102 shall be supported.
+            #. Risk Priority Number (RPN) shall be supported.
+
+         #. Physics of Failure (PoF) (a.k.a. Damage Modeling) shall be supported.
+         #. Robust Design may be supported.
+         #. Reliability Block Diagrams (RBD) may be supported.
+         #. Fault Tree Analysis (FTA) may be supported.
+         #. Reliability Centered Maintenance (RCM) may be supported.
+         #. Preventive Maintenance Optimization (PMO) may be supported.
+
+   #. Software
+
+   #. Testing
+
+      #. The testing module shall support planning and evaluation of the
+         following types of test:
+
+         #. Accelerated Life Testing (ALT) may be supported.
+         #. Environmental stress screening (ESS) may be supported.
+         #. Highly Accelerated Life Testing (HALT) may be supported.
+         #. Highly Accelerated Stress Screening (HASS) may be supported.
+         #. Reliability Growth Testing (RGT) shall be supported.
+
+            #. The Duane model shall be supported.
+            #. The Crow-AMSAA model shall be supported.
+            #. The Crow Extended model may be supported.
+            #. The SPLAN model may be supported.
+            #. The SSPLAN model may be supported.
+
+         #. Reliability Demonstration/Qualification Testing (RDT/RQT) may be 
+            supported.
+         #. Production Reliability Assessment Testing (PRAT) may be supported.
+
+   #. Validation
+
+   #. Incident
+
+   #. Survival
+
+*******************************************************************************
+Application Architecture
+*******************************************************************************
+
+#. Application Architecture
+
+   #. The application shall use a database to store data associated with a 
+      development program.
+
+      #. The SQLite3 database shall be supported.
+      #. The MySQL/MariaDB database may be supported.
+      #. The postgresql database may be supported.
+
+
+   #. The application shall use the model, view, controller (MVC) architecture.
+
+      #. The following modules are not required to follow the MVC architecture,
+         thus are not required to have a model:
+
+         * Program configuration (Configuration)
+         * Utility functions (Utilities)
+         * GTK widget functions (gui.gtk.Widgets)
+
+      #. The following modules are not required to follow the MVC architecture,
+         thus are not required to have a controller:
+
+         * Program configuration (Configuration)
+         * Utility functions (Utilities)
+         * Data access object (dao.DAO)
+         * GTK widget functions (gui.gtk.Widgets)
+
+   #. All (data) models shall satisify the following:
+
+      #. Models shall be Python classes.
+      #. Models shall be named Model.
+      #. Models shall have the attributes summarized in the following table.
+
+         +-----------+-----------------------------+---------+----------+
+         | Attribute |           Purpose           | Default |  Scope   |
+         |   Name    |                             |  Value  |          |
+         +===========+=============================+=========+==========+
+         | __test    | Suppress code during tests. | False   | Instance |
+         +-----------+-----------------------------+---------+----------+
+         | _last_id  | Keep track of the last used | None    | Instance |
+         |           | <MODULE> ID.                |         |          |
+         +-----------+-----------------------------+---------+----------+
+         | dao       | The Data Access Object used | Assigned| Instance |
+         |           | communicate with the RTK    |         |          |
+         |           | Program database.           |         |          |
+         +-----------+-----------------------------+---------+----------+
+         | tree      | Tree() to hold references   | Tree()  | Class    |
+         |           | to each of the records from |         |          |
+         |           | the RTK Program database.   |         |          |
+         +-----------+-----------------------------+---------+----------+
+
+      #. The tree variable shall use the <module>_id as the Node identifier.  
+      #. The Nodes in the tree variable shall contain an instance of one of the 
+         RTK<Module> objects as it's data element.
+      #. The model shall be responsible for database interactions via the DAO 
+         class.
+      #. All models shall have the following, minimum, methods:
+
+         * __init__()
+         * select(<module>_id)
+         * select_all(<parent>_id)
+         * insert()
+         * delete()
+         * update(<module>_id)
+         * update_all()
+
+         #. The __init__() Method shall satisfy the following:
+
+            #. The __init__() method shall initialize all private and public 
+               instance attributes.
+
+         #. The select() methods shall satisfy the following:
+
+            #. The select() method shall retrieve a single record from the open 
+               RTK Program database.  The record retrieved shall be the record 
+               with the primary key equal to <module>_id, where <module> is from 
+               this :ref:`_module_list` list.  The select() method actually 
+               retrieves the object from the <MODULE> tree whose node ID is equal 
+               to the <module>_id.
+            #. The select() method shall return a (int, str) tuple where the 
+               first element is the error code and the second element is the 
+               associated error message.
+
+         #. The select_all() method shall satisfy the following:
+
+            #. The select_all() method shall retrieve all the records for the 
+               specific <MODULE> from the open RTK Program database.  
+            #. If the requested records are dependent on another module, the 
+               select_all() method shall be passed the <parent>_id.
+            #. The select_all() method shall create a treelib Tree() holding 
+               the RTK<Module> instance for each database record.  The Tree() 
+               will contain either a flat list or hierarchical list depending 
+               on the nature of the RTK module in question.
+            #. The select_all() method shall return a (int, str) tuple where 
+               the first element is the error code and the second element is 
+               the associated error message.
+            #. The select_all() method shall send the "opened<MODULE>" message.
+
+         #. The insert() method shall satisfy the following:
+
+            #. The insert() method shall add a new record to the appropriate 
+               RTK Program database table and insert it into the <Module> 
+               Tree().
+            #. The insert() method shall return a (int, str) tuple where the 
+               first element is the error code and the second element is the 
+               associated error message.
+            #. The insert() method shall send the 'added<Module>' message.
+
+         #. The delete() method shall satisfy the following:
+
+            #. The delete() method shall delete the record from table 
+               RTK<Module> whose <module>_id is equal to that passed.
+            #. The delete() method shall also remove the deleted item from the 
+               <Module> Tree().
+            #. The delete() method shall return a (int, str) tuple where the 
+               first element is the error code and the second element is the 
+               associated error message.
+
+         #. The update() method shall satisfy the following:
+
+            #. The update() method shall save the current values of <Module> 
+               attributes to the open RTK Program database for the record 
+               associated with <module>_id.  
+            #. The update() method shall return a (int, str) tuple where the 
+               first element is the error code and the second element is the 
+               associated error message.
+
+         #. The update_all() method shall satisfy the following:
+
+            #. The update_all() method shall save the current value of all the 
+               <Module> attributes to the open RTK Program database.
+            #. The update_all() method shall return a (int, str) tuple where 
+               the first element is the error code and the second element is 
+               the associated error message.
+
+         #. In addition to those methods described in the previous section, an 
+            RTK model class can have other methods and functions as necessary 
+            to perform all anticipated tasks.
+
+            * calculate()
+            * calculate_reliability()
+            * calculate_availability()
+            * calculate_costs()
+
+            #. These methods and functions should return whatever is 
+               appropriate and necessary.
+
+   #. All (data) controllers shall satisfy the following:
+
+      #. Controllers shall be Python classes.
+      #. Controllers shall be named <Module>.
+      #. Controllers shall have the attributes summarized in the following table.
+
+         +----------------+-----------------------------+---------+----------+
+         |   Attribute    |           Purpose           | Default |  Scope   |
+         |     Name       |                             |  Value  |          |
+         +================+=============================+=========+==========+
+         | __test         | Suppress code during tests. | False   | Instance |
+         +----------------+-----------------------------+---------+----------+
+         | _configuration | Current instance of the RTK | Assigned| Instance |
+         |                | Configuration object.       |         |          |
+         +----------------+-----------------------------+---------+----------+
+         | _dtm_<MODULE>  | The data model associated   | Model() | Instance |
+         |                | the controller.             |         |          |
+         +----------------+-----------------------------+---------+----------+
+
+      #. The controller shall be responsible for logging (DEBUG, IMPORT, and USER)
+         messages from its associated model.
+      #. The controller shall be responsible for publishing pypubsub messages.
+      #. The controller shall publish pypubsub messages after writing the success
+         message to the user log.
+      #. All controllers shall have the following, minimum, methods:
+
+         * __init__()
+         * request_select(<MODULE>_id)
+         * request_select_all()
+         * request_insert(<MODULE>)
+         * request_delete(<MODULE>)
+         * request_update(<MODULE>_id)
+         * request_update_all()
+
+         #. The __init__() method shall satisfy the following:
+
+            #. The __init__() method shall initialize all private and public 
+               instance attributes.
+
+         #. The request_select() method shall satisfy the following:
+
+            #. The request_select() method shall return False on success or 
+               True if an error is encountered.
+            #. The request_select() method shall log all success messages 
+               returned by the model's select() method to the RTK User log.
+            #. The request_select() method shall log all failure messages 
+               returned by the model's select() to the RTK Debug log.
+
+         #. The request_select_all() method shall satisfy the following:
+
+            #. The request_select_all() method shall return False on success or 
+               True if an error is encountered.
+            #. The request_select_all() method shall log all success messages 
+               returned by the model's select_all() method to the RTK User log.
+            #. The request_select_all() method shall log all failure messages 
+               returned by the model's select_all() to the RTK Debug log.
+
+         #. The request_insert() method shall satisfy the follwing:
+
+            #. The request_insert() method shall return False on success or 
+               True if an error is encountered.
+            #. The request_insert() method shall log all success messages 
+               returned by the model's insert() method to the RTK User log.
+            #. The request_insert() method shall log all failure messages 
+               returned by the model's insert() to the RTK Debug log.
+            #. The request_insert() method shall publish the 'inserted<Module>'
+               message.
+
+         #. The request_delete() method shall satisfy the following:
+
+            #. The request_delete() method shall return False on success or 
+               True if an error is encountered.
+            #. The request_delete() method shall log all success messages 
+               returned by the model's delete() method to the RTK User log.
+            #. The request_delete() method shall log all failure messages 
+               returned by the model's delete() to the RTK Debug log.
+            #. The request_delete() method shall publish the 
+               'deleted<Module>' message.
+
+         #. The request_update() method shall satisfy the following:
+
+            #. The request_update() method shall return False on success or 
+               True if an error is encountered.
+            #. The request_update() method shall log all success messages 
+               returned by the model's update() method to the RTK User log.
+            #. The request_update() method shall log all failure messages 
+               returned by the model's update() to the RTK Debug log.
+            #. The request_update() method shall publish the 
+               'updated<Module>' message.
+
+         #. The request_update_all() method shall satisfy the following:
+
+            #. The request_save_update() method shall return False on success
+               or True if an error is encountered.
+            #. The request_update_all() method shall log all success messages 
+               returned by the model's update_all() method to the RTK User log.
+            #. The request_update_all() method shall log all failure messages 
+               returned by the model's update_all() to the RTK Debug log.
+
+         #. In addition to those methods described in the previous sections, an 
+            RTK controller class can have other methods and functions as 
+            necessary to perform all anticipated tasks.
+
+            * request_calculate()
+            * request_calculate_reliability()
+            * request_calculate_availability()
+            * request_calculate_costs()
+
+            #. These methods and functions should return whatever is 
+               appropriate and necessary.
+
+   #. All (data) views shall satisfy the following:
+
+      #. There shall be a multi-window interface (MWI) consisting of three 
+         windows for the view.
+      #. There may be an optional single window interface (SWI) consisting of
+         three regions for the view.
+      #. The windows (MWI) or regions (SWI) shall be referred to as the:
+
+         * ListBook
+         * ModuleBook
+         * WorkBook
+
+      #. Books shall be Python classes.
+      #. There shall be three different types of views:
+
+         * Listview
+         * Moduleview
+         * Workview
+
+      #. Views shall be Python classes.
+      #. Views shall be embedded in their appropriate Book.
+      #. Views shall present error, warning, and information messages to the 
+         user during runtime.  These messages may be similar to messages 
+         written to the logs by the controller, but are not required to be.  
+         The intent is to provide the user with the most descriptive messages 
+         possible. 
+      #. The error, warning, or information dialog shall be launched by the 
+         method or function raising the error.
+      #. The View component shall provide Assistant classes for directed user 
+         data entry.
+
+   #. All database tables shall be 
+
+
+      #. The ListBook shall satisfy the following:
+
+         #. The ListBook shall be a subclass of the gtk.Window().
+         #. The ListBook shall have the attributes summarized in the following 
+            table.
+
+            +----------------+-----------------------------+----------------+
+            |   Attribute    |           Purpose           |    Default     |
+            |     Name       |                             |     Value      |
+            +================+=============================+================+
+            | notebook       | a gtk.Notebook() to contain | gtk.Notebook() |
+            |                | the Listviews.              |                |
+            +----------------+-----------------------------+----------------+
+
+         #. The ListBook shall have the following methods:
+
+            * __init__()
+
+         #. The __init__() method shall satisfy the following:
+
+            #. The __init__() method shall initialize all private and public 
+               instance attributes.
+
+      #. The ModuleBook shall satisfy the following:
+
+         #. The ModuleBook shall be a subclass of the gtk.Window().
+         #. The ModuleBook shall have the attributes summarized in the following 
+            table.
+
+            +----------------+-----------------------------+----------------+
+            |   Attribute    |           Purpose           |    Default     |
+            |     Name       |                             |     Value      |
+            +================+=============================+================+
+            | notebook       | a gtk.Notebook() to contain | gtk.Notebook() |
+            |                | the Moduleviews.            |                |
+            +----------------+-----------------------------+----------------+
+
+         #. The ModuleBook shall have the following methods:
+
+            * __init__()
+
+         #. The __init__() method shall satisfy the following:
+
+            #. The __init__() method shall initialize all private and public 
+               instance attributes.
+
+      #. The WorkBook shall satisfy the following:
+
+         #. The WorkBook shall be a subclass of the gtk.Window().
+         #. The WorkBook shall have the attributes summarized in the following table.
+
+            +----------------+-----------------------------+----------------+
+            |   Attribute    |           Purpose           |    Default     |
+            |     Name       |                             |     Value      |
+            +================+=============================+================+
+
+         #. The WorkBook shall have the following methods:
+
+            * __init__()
+
+      #. All ListViews shall satisfy the following:
+
+         #. An RTK module may have one or more ListViews.
+         #. Listviews shall be a subclass of the gtk.ScrolledWindow().
+         #. ListViews shall have the attributes summarized in the following 
+            table.
+
+            +----------------+-----------------------------+----------------+
+            |   Attribute    |           Purpose           |    Default     |
+            |     Name       |                             |     Value      |
+            +================+=============================+================+
+            | treeview       | a gtk.Treeview() to display | Assigned       |
+            |                | the flat or hierarchical    |                |
+            |                | list of the <MODULE>'s      |                |
+            |                | records in the RTK Program  |                |
+            |                | database.                   |                |
+            +----------------+-----------------------------+----------------+
+            | tab_label      | a gtk.HBox() containing the | Assigned       |
+            |                | following two widgets:      |                |
+            |                | * image: a gtk.Image() to   |                |
+            |                |   display the page's icon in|                |
+            |                |   the RTK Listbook's        |                |
+            |                |   gtk.Notebook() tab.       |                |
+            |                | * label: a gtk.Label() to   |                |
+            |                |   display the name of the   |                |
+            |                |   page in the RTK ListBook's|                |
+            |                |   gtk.Notebook().           |                |
+            +----------------+-----------------------------+----------------+
+            | _dtc_<module>  | The data controller used to | Assigned       |
+            |                | communicate with the model. |                |
+            +----------------+-----------------------------+----------------+
+
+         #. ListViews shall be used to display information related to the 
+            selected RTK module.  This information can be displayed in one of 
+            three ways:
+
+            * Flat lists
+            * Hierarchical lists
+            * Matrix
+
+            Generally the information displayed in the Listview is not 
+            **directly** related to the RTK module selected for display.  For 
+            example, the Revision module displays the following lists:
+
+            * Usage profiles in a hierarchical list
+            * Failure definitions in a flat list
+
+         #. All Listviews shall have the following methods:
+
+            * __init__()
+
+      #. All ModuleViews shall satisfy the following:
+
+         #. All RTK modules shall have only one ModuleView.
+         #. All ModuleViews shall have the following methods:
+
+            * __init__()
+            * on_update()
+            * on_edit()
+            * _on_row_changed()
+            * _on_cell_edited()
+
+         #. An RTK module shall have an associated Moduleview.
+         #. Moduleviews shall be a subclass of the gtk.ScrolledWindow().
+         #. ModuleViews shall have the attributes summarized in the following 
+            table.
+
+            +----------------+-----------------------------+---------+
+            |   Attribute    |           Purpose           | Default |
+            |     Name       |                             |  Value  |
+            +================+=============================+=========+
+            | treeview       | a gtk.Treeview() to display | Assigned|
+            |                | the flat or hierarchical    |         |
+            |                | list of the <MODULE>'s      |         |
+            |                | records in the RTK Program  |         |
+            |                | database.                   |         |
+            +----------------+-----------------------------+---------+
+            | tab_label      | a gtk.HBox() containing the | Assigned|
+            |                | following two widgets:      |         |
+            |                | * image: a gtk.Image() to   |         |
+            |                |   display the <MODULE>'s    |         |
+            |                |   icon in the RTK           |         |
+            |                |   Modulebook'sgtk.Notebook()|         |
+            |                |   tab.                      |         |
+            |                | * label: a gtk.Label() to   |         |
+            |                |   display the name of the   |         |
+            |                |   <MODULE> in the RTK       |         |
+            |                |   ModuleBook's              |         |
+            |                |   gtk.Notebook().           |         |
+            +----------------+-----------------------------+---------+
+            | _dtc_<module>  | The data controller used to | Assigned|
+            |                | communicate with the model. |         |
+            +----------------+-----------------------------+---------+
+
+         #. ModuleViews shall be used to display the attributes of each record 
+            in the RTK module.  This information can be displayed in one of two 
+            ways:
+
+            * Flat lists
+            * Hierarchical lists
+
+         #. The __init__() method shall satisfy the following:
+
+            #. The __init__() method shall initialize all private and public 
+               instance attributes.
+
+         #. The on_select() method shall satisfy the following:
+
+            #. The on_select() methods shall respond to the 'selected<Module>' 
+               message.
+
+         #. The on_edit() method shall satisfy the following:
+
+            #. The on_edit() method shall respond to the 'wvw_edited<Module>' 
+               message.
+
+         #. The _on_row_changed() method shall satisfy the following:
+
+            #. The _on_row_changed() method shall publish the 
+               'mvw_selected<Module>' message.
+
+         #. The _on_cell_edited() method shall satisfy the following:
+
+            #.  The _on_cell_edited() method shall publish the 
+                'mvw_edited<Module>' message.
+
+      #. All WorkViews shall satisfy the following:
+
+         #. An RTK module may have zero or more WorkViews.
+         #. WorkViews shall be a subclass of the gtk.Notebook().
+         #. WorkViews shall have the attributes summarized in the following 
+            table.
+
+            +----------------+-----------------------------+----------------+
+            |   Attribute    |           Purpose           |    Default     |
+            |     Name       |                             |     Value      |
+            +================+=============================+================+
+            | _dtc_<Module>  | The data controller used to |    Assigned    |
+            |                | communicate with the model. |                |
+            +----------------+-----------------------------+----------------+
+
+         #. All Workviews shall have the following methods:
+
+            * __init__()
+            * on_select()
+            * _on_focus_out()
+            * _request_insert()
+            * _request_delete()
+            * _request_update()
+
+            #. The __init__() method shall satisfy the following:
+
+               #. The __init__() method shall initialize all private and public 
+                  instance attributes.
+
+            #. The on_select() method shall satisfy the following:
+
+               #. The on_select() methods shall subscribe to the 
+                  'selected<Module>' message. 
+
+            #. The _on_focus_out() method shall satisfy the following:
+
+               #. The _on_focus_out() methods shall publish the 
+                  'wvw_edited<Module>' message.
+
+            #. The _request_insert() method shall satisfy the following:
+
+            #. The _request_delete() method shall satisfy the following:
+
+            #. The _request_update() method shall satisfy the following:
+
+   #. All RTK database tables shall be represented by a Python class.
+
+      #. RTK database table classes shall be named RTK<Table>.
+      #. All RTK<Table> classes shall have the following methods:  
+
+         * __init__()
+         * get_attributes()
+         * set_attributes()
+
+         #. The __init__() method shall satisfy the follwing:
+
+            #. The __init__() method shall initialize all private and public 
+               instance attributes.
+
+         #. The get_attributes() method shall satisfy the follwing:
+
+            #. The get_attributes() method shall return the current value of 
+               all database table record fields.
+
+         #. set_attributes() method shall satisfy the follwing:
+
+            #. The set_attributes() method shall set the current value of all 
+               database record fields except key (primary and foreign) fields.
+
+      #. In addition to the required methods, a database table class may 
+         contain other methods as necessary.  Typically, these would be methods 
+         used to manipulate the data stored in the associated database table 
+         such as calculations.  These additional methods and functions shall 
+         *not* require any input parameters.
+
+*******************************************************************************
+Quality Control
+*******************************************************************************
+
+#. Issue Tracking
+
+   #. There shall be an issue tracking system (FRACAS) used to document
+      conditions adverse to quality (CAQ).
+
+      #. CAQ issue types shall include, at minimum, the following.  Color 
+         coding is not required, but should be as listed if used.
+
+         * Bug          (Dark Red)
+
+      #. CAQ issue status shall include, at minimum, the following.  Color 
+         coding is not required, but should be as listed if used.
+
+         * Open
+         * Duplicate    (Grey)
+         * Invalid      (Light Blue)
+         * WontFix      (Light Red)
+         * InProgress   (Dark Purple)
+         * InTest       (Dark Cyan)
+         * Closed
+
+      #. CAQ issue priorities shall include, at minimum, the following.  Color
+         coding is not required, but should be as listed if used.
+
+         * Blocker      (Dark Red)
+         * Major        (Dark Orange)
+         * Normal       (Dark Yellow)
+         * Minor        (White)
+
+   #. Conditions not adverse to quality (CNAQ) should be documented and tracked
+      in the issue tracking system.
+
+      #. CNAQ issue types shall include, at minimum, the following.  Color 
+         coding is not required, but be as listed if used.
+
+         * Enhancement  (Dark Green)
+         * Question     (Dark Blue)
+
+      #. CNAQ issue status shall include, at minimum, the following.  Color 
+         coding is not required, but should be as listed if used.
+
+         * Open
+         * InProgress   (Dark Purple)
+         * InTest       (Dark Cyan)
+         * Closed
+
+      #. CNAQ issue priorities shall include, at minimum, the following.  Color
+         coding is not required, but should be as listed if used.
+
+         * Major        (Dark Orange)
+         * Normal       (Dark Yellow)
+         * Minor        (White)
+
+#. Coding Conventions
+
+   #. All Python code shall adhere to PEP8 with the following 
+      exceptions/caveates.
+
+      #. Indentation shall be four (4) spaces.  To accomodate individual 
+         developers' coding habits, it is recommended the editor or IDE be
+         configured to replace tabs with spaces on save.
+      #. Maximum line length should be 79 characters.  Exceptions to this are
+         permissible in the event that breaking a line makes it more unreadable
+         (e.g., a URL).  However, every attempt shall be made to break the line 
+         or reduce it to 79 characters.
+      #. Each Python source file shall contain the following dunders:
+
+         * __author__ = <AUTHOR NAME>
+         * __email__ = <AUTHOR EMAIL>
+         * __organization__ = 'ReliaQual Associates, LLC'
+         * __copyright__ = '2007 - 2017 Andrew "weibullguy" Rowland'
+
+     #. Each Python source file that will present textual information to the 
+        user shall import **gettext** and assign the gettext() method to the
+        underscore character::
+
+           _ = gettext.gettext
+
+     #. Double quoted strings shall be used for strings that will be displayed
+        to the user during runtime.
+     #. Double quoted strings shall be wrapped in the gettext() method (using
+        the _).  This allows for eventual, future translations.  For example::
+
+           _label.set_markup("<span weight='bold'>" 
+                             + _(u"Revisions") 
+                             + "</span>")
+
+     #. Single quoted strings shall be used for strings that will *NOT* be 
+        displayed to the user during runtime.
+     #. Single quoted strings shall *NOT* be wrapped in gettext() directives.
+     #. Single quoted strings may be used for things such as dictionary keys
+        or log entries.  These shall remain in English.
+     #. When coding a method or function that performs mathematics, it is 
+        permissible to violate the naming conventions and name the variables 
+        according to their mathematical naming.  For example, the following
+        violates the PEP8 and RTK naming conventions, but is more understandable 
+        because it uses accepted mathematical variable names::
+
+            def point_on_line(m, x, b):
+                """
+                Function to calculate the point on a line given the independent 
+                value, the slope of the line, and the y-intercept of the line.
+
+                :param float m: the slope of the line.
+                :param float x: the value of the independent variable (x-value)
+                                at which to calculate the point on the line.
+                :param float b: the y-intercept of the line.
+                :returns: the y-value of the point on the line associated with x.
+                :rtype: float
+                """
+
+                return mx + b
+
+     #. Exception names shall be suffixed with Error or Warning depending on the
+        severity of the exception.
+     #. Global constants shall be prefixed by RTK_ and shall be all CAPITALS.
+     #. Local constants and variable names, public and private, shall be
+        prefixed by the type:
+
+        * dic_ to indicate a dictionary (dic_revision)
+        * dtc_ to indicate an RTK <MODULE> data controller (dtc_revision)
+        * dtm_ to indicate an RTK <MODULE> data model (dtm_revision)
+        * lst_ to indicate a list (_lst_handler_id)
+
+     #. Private constants and variable shall be prepended with the underscore (_)
+        and this underscore shall precede the above prefixes 
+        (e.g., _dic_private_var).
+     #. Scalar types (integer, float, string) do not require prefixes.
+     #. The top-level data controller shall be named _mdc_RTK or mdc_RTK in all
+        instances to distiguish it as the master data controller.
+     #. Names for Graphical User Interface (GUI) widgets that will be used for 
+        input/output interaction with the user shall be prefixed to indicate the 
+        type of widget:
+
+        * cmb_ to indicate a gtk.ComboBox() (cmb_requirement_type)
+        * lbk_ to indicate the RTK ListBook (lbk_RTK)
+        * lbl_ to indicate a gtk.Label() (lbl_hr_model)
+        * lvw_ to indicate a Listview (lvw_revision)
+        * mbk_ to indicate the RTK ModuleBook (mbk_RTK)
+        * mnu_ to indicate a gtk.MenuItem()
+        * mvw_ to indicate a Moduleview (mvw_revision)
+        * nbk_ to indicate a gtk.Notebook() (nbk_revision)
+        * pbr_ to indicate a gtkProgressbar() (pbr_revision)
+        * sbr_ to indicate a gtk.Statusbar() (sbr_revision)
+        * scw_ to indicate a gtk.ScrolledWindow() (scw_revision)
+        * tbr_ to indicate a gtk.Toolbar() (tbr_revision)
+        * tvw_ to indicate a gtk.Treeview() (tvw_revision)
+        * txt_ to indicate a gtk.Entry() Or gtk.TextView() (txt_revision_name)
+        * wbk_ to indicate the RTK WorkBook (wbk_RTK)
+        * wvw_ to indicate a Workview (wvw_revision)
+
+     #. Names for GUI widgets that will *NOT* be used for input/output 
+        interaction with the user shall be private and simply indicate the type 
+        of widget:
+
+        * _cell to indicate a gtk.CellRenderer()
+        * _hbox to indicate a gtk.HBox()
+        * _image to indicate a gtk.Image()
+        * _label to indicate a gtk.Label()
+        * _vbox to indicate a gtk.VBox()
+
+     #. An *Enhancement* type issue shall be submitted to document and track the 
+        resolution of coding or naming convention violations if the problem isn't 
+        fixed immediately.
+
+   #. All Python docstrings shall adhere to PEP257.
+
+#. Software Testing
+
+   #. Testing shall include the following types of tests as appropriate:
+
+      * Lint checking
+      * Code review
+      * Unit tests
+      * Integration tests
+      * Functional tests
+      * Acceptance tests
+
+   #. Testing shall include coverage metrics.
+
+      #. Branch coverage shall be included in the coverage metrics.
+      #. All classes shall achieve greater than 90% coverage.
+
+
+###############################################################################
+Part 5: The Reliability ToolKit (RTK) API
+###############################################################################
+
