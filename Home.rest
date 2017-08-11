@@ -85,3 +85,42 @@ RTK Program database for each model year with a single revision.  There are a
 number of options for organizing the different variations in a product.  The
 key concept, regardless of how one chooses to organize, is that the remaining
 modules' content is specific to the Revision those modules are associated with.
+
+Function
+-------------------------------------------------------------------------------
+The Function module is not required for a RTK Program.  If used, the Function
+module describes the required functionality of the system under development.
+Functions are qualitative engineering statements of what the system under 
+development is supposed to do.
+
+Requirement
+-------------------------------------------------------------------------------
+The Requirement module is not required for a RTK Program.  If used, the 
+Requirement module documents and analyzes the requirements for the system
+under development.  Unlike Functions, Requirements are quantitative
+engineering statements of what the system under development is supposed to do.
+
+Hardware
+-------------------------------------------------------------------------------
+The Hardware module is not required for a RTK Program.  If used, the Hardware
+module documents 
+
+Software
+-------------------------------------------------------------------------------
+The Software module is not required for a RTK Program.
+
+Testing
+-------------------------------------------------------------------------------
+The Testing module is not required for a RTK Program.
+
+Validation
+-------------------------------------------------------------------------------
+The Validation module is not required for a RTK Program.
+
+Incident
+-------------------------------------------------------------------------------
+The Incident module is not required for a RTK Program.
+
+Survival
+-------------------------------------------------------------------------------
+The Survival module is not required for a RTK Program.
