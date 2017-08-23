@@ -2,7 +2,7 @@ The Reliability ToolKit (RTK) is an application to assist in the planning, docum
 and [ReliaSoft's Synthesis Tools](http://www.reliasoft.com/products.htm).
 
 RTK is intended to be used to assist in managing a development program from cradle to grave.  An RTK file (in actuality a database) is properly referred to as a RTK Program (historically, RTK Project).
-[module_list]
+
 RTK operates on the concept of modules where each module "compartmentalizes" different aspects of an engineering development program.  Currently there are nine (9) RTK modules.  These are:
 
     1. Revision
@@ -15,10 +15,7 @@ RTK operates on the concept of modules where each module "compartmentalizes" dif
     8. Incident
     9. Survival
 
-Each of these modules and how to use them is discussed in detail in the RTK 
-user documentation.  In the remainder of this document, when <MODULE>, 
-<Module>, or <module> is used, these would be replaced by the name of the RTK
-module in the actual source code.  For example:
+Each of these modules and how to use them is discussed in detail in the RTK user documentation.  In the remainder of this document, when <MODULE>, <Module>, or <module> is used, these would be replaced by the name of the RTK module in the actual source code.  For example:
 
     * <MODULE> would be replaced by REVISION (<MODULE> -> REVISION)
     * <Module> would be replaced by Revision 
@@ -28,42 +25,37 @@ module in the actual source code.  For example:
 A brief description of the RTK modules follows.
 
 ## Revision
--------------------------------------------------------------------------------
-The Revision module provides the "umbrella" under which all other modules are
-collected.  As such, every RTK Program must have at least one revision.  In
-fact, the Revision module is the only required RTK module.
 
-**Revision** may not be the vernacular for a particular industry.  A revision 
-could be a model year, a variant, a configuration, or any other term used to 
-represent a baseline system (Revision 0) and it's subsequent variations over 
-time.  Some examples of how the revision concept might be used for different 
-systems are shown in the table below.
+The Revision module provides the "umbrella" under which all other modules are collected.  As such, every RTK Program must have at least one revision.  In fact, the Revision module is the only required RTK module.
 
-+----------------------+------------------------------+
+**Revision** may not be the vernacular for a particular industry.  A revision could be a model year, a variant, a configuration, or any other term used to represent a baseline system (Revision 0) and it's subsequent variations over 
+time.  Some examples of how the revision concept might be used for different systems are shown in the table below.
+
+
 |        System        |                              |
 |     (RTK Program)    |  Revision                    |
-+======================+==============================+
+| :----                | :----                        |
 | F150                 | * Model Year 2010            |
 |                      | * Model Year 2011            |
 |                      | * Model Year 2012            |
 |                      | * et cetera                  |
-+----------------------+------------------------------+
+| :----                | :----                        |
 | Stryker Combat       | * Infantry Carrier Vehicle   |
 | Vehicle              | * Mobile Gun System          |
 |                      | * Commander's Vehicle        |
 |                      | * Medical Evacuation Vehicle |
 |                      | * et cetera                  |
-+----------------------+------------------------------+
+| :----                | :----                        |
 | ROG Maximus          | * Hero                       |
 | Motherboard          | * Formula                    |
 |                      | * Code                       |
 |                      | * Alpha                      |
-+----------------------+------------------------------+
+| :----                | :----                        |
 | Linux Kernel         | * 2.6.2                      |
 |                      | * 2.6.4                      |
 |                      | * 2.6.6                      |
 |                      | * et cetera                  |
-+----------------------+------------------------------+
+
 
 Thus, Ford could have a single RTK Program database for the F150 with one
 revision for each model year.  Conversely, Ford could choose to have a separate
