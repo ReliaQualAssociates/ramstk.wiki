@@ -1,16 +1,9 @@
-The Reliability ToolKit (RTK) is an application to assist in the planning,
-documentation, and performance of reliability, availability, maintainability,
-and safety (RAMS) analyses.  Similar proprietary applications include [PTC's Windchill Product Risk and Reliability](https://www.ptc.com/en/product-lifecycle-management/windchill/product-risk-and-reliability)
+The Reliability ToolKit (RTK) is an application to assist in the planning, documentation, and performance of reliability, availability, maintainability, and safety (RAMS) analyses.  Similar proprietary applications include [PTC's Windchill Product Risk and Reliability](https://www.ptc.com/en/product-lifecycle-management/windchill/product-risk-and-reliability)
 and [ReliaSoft's Synthesis Tools](http://www.reliasoft.com/products.htm).
 
-RTK is intended to be used to assist in managing a development program from 
-cradle to grave.  An RTK file (in actuality a database) is properly referred 
-to as a RTK Program (historically, RTK Project).
-
-.. _module_list:
-RTK operates on the concept of modules where each module "compartmentalizes"
-different aspects of an engineering development program.  Currently there are
-nine (9) RTK modules.  These are:
+RTK is intended to be used to assist in managing a development program from cradle to grave.  An RTK file (in actuality a database) is properly referred to as a RTK Program (historically, RTK Project).
+[module_list]
+RTK operates on the concept of modules where each module "compartmentalizes" different aspects of an engineering development program.  Currently there are nine (9) RTK modules.  These are:
 
     1. Revision
     2. Function
@@ -119,8 +112,6 @@ The Incident module is not required for a RTK Program.
 -------------------------------------------------------------------------------
 The Survival module is not required for a RTK Program.
 
-
-*******************************************************************************
 # A Brief History of RTK
 *******************************************************************************
 
@@ -171,12 +162,10 @@ By no means a Pythonista, Mr. Rowland is continually learning more about
 software development and programming, improving the RTK codebase as he gets 
 smarter.
 
-*******************************************************************************
 # RTK Requirements
 *******************************************************************************
 
-To use RTK, the following Python packages must be installed and available in 
-your PYTHON_PATH:
+To install and use RTK, the following Python packages must be installed and available in your PYTHONPATH:
 
     * lifelines
     * lxml
@@ -193,5 +182,4 @@ your PYTHON_PATH:
     * xlrd
     * xlwt
 
-See requirements.txt in the root directory for the most up to date list of 
-required packages.
+See requirements.txt in the root directory for the most up to date list of required packages.
