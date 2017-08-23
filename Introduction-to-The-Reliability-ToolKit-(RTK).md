@@ -17,10 +17,10 @@ RTK operates on the concept of modules where each module "compartmentalizes" dif
 
 Each of these modules and how to use them is discussed in detail in the RTK user documentation.  In the remainder of this document, when \<MODULE\>, \<Module\>, or \<module\> is used, these would be replaced by the name of the RTK module in the actual source code.  For example:
 
-    * <MODULE> would be replaced by REVISION (<MODULE> -> REVISION)
-    * <Module> would be replaced by Revision 
-      ('selected<Module>' -> 'selectedRevision').
-    * <module> would be replaced by revision (_dtc_<module> -> _dtc_revision)
+   * <MODULE> would be replaced by REVISION (<MODULE> -> REVISION)
+   * <Module> would be replaced by Revision 
+     ('selected<Module>' -> 'selectedRevision').
+   * <module> would be replaced by revision (_dtc_<module> -> _dtc_revision)
 
 A brief description of the RTK modules follows.
 
@@ -61,22 +61,62 @@ The Function module is not required for a RTK Program.  If used, the Function mo
 The Requirement module is not required for a RTK Program.  If used, the Requirement module documents and analyzes the requirements and specifications for the system under development.  Unlike Functions, Requirements and Specifications are quantitative engineering statements of what the system under development is supposed to do and the bounds it must operate within when doing those things.
 
 ## Hardware
-The Hardware module is not required for a RTK Program.  If used, the Hardware module documents 
+The Hardware module is not required for a RTK Program.  If used, the Hardware module documents the structure of the system being analyzed (i.e., engineering BoM) as well as various analyses associated with hardware reliability.  The current analyses include:
+
+   * Reliability Allocation \& Apportionment
+   * Hazards Analysis
+   * Reliability Assessments (Predictions)
+      * MIL-HDBK-217F, Notice 2 Parts Count
+      * MIL-HDBK-217F, Notice 2 Part Stress
+      * NSWC-11
+      * User-defined MTBF or failure rate
+      * Statistical distributions
+   * Failure Mode, Effects, and Criticality Analysis
+      * MIL-STD-1629A, Task 102 criticality
+      * Risk Priority Number (RPN)
+   * Damage Modeling/Physics of Failure
+
+In addition to these analyses, the Hardware module also captures other information related to the hardware in the system.  For example, manufacturer, part numbers, national stock numbers, etc.
 
 ## Software
-The Software module is not required for a RTK Program.
+The Software module is not required for a RTK Program.  If used, the Software module documents the structure of the system being analyzed (i.e., engineering BoM) as well as various analyses associated with software quality.  The current analyses are those documented in \<ADD REPORT REFERENCE\>.
 
 ## Testing
-The Testing module is not required for a RTK Program.
+The Testing module is not required for a RTK Program.  If used, the Testing module allows for planning and assessment of various types of tests typically performed during product development.  Currently, the Testing module supports the following tests:
+
+   * Reliability Growth Test
+      * Duane
+      * Crow-AMSAA
+      * Crow Extended
+      * SPLAN
+      * SSPLAN
 
 ## Validation
-The Validation module is not required for a RTK Program.
+The Validation module is not required for a RTK Program.  If used, the Validation module provides support for planning the analysis and testing tasks used to validate the design satisfies the requirements.  Once the validation program is planned, progress can be tracked in the Validation module.
 
 ## Incident
-The Incident module is not required for a RTK Program.
+The Incident module is not required for a RTK Program.  If used, the Incident module provides the ability to report failures, document the analysis of the failure, and develop/document corrective actions.  These failure do not have to be limited to hardware and software failures that occur during development or testing.  The Incident module is open-ended enough to allow any condition adverse to quality (e.g., drawing errors, technical manual errors, requirement errors, design process weaknesses, etc.) to be documented, analyzed, and corrected.  The Incident module is intended to capture problems for a system from "cradle to grave."
 
 ## Survival
-The Survival module is not required for a RTK Program.
+The Survival module is not required for a RTK Program.  If used, the Survival module supports statistical analysis of failure data (or any data set that has the characteristics of failure data).  Survival analysis is the more generic term used by statisticians to describe what engineers often refer to as Weibull or warranty analysis.  Currently the Survival module supports the following analyses:
+
+   * Non-Parametric
+      * Kaplan-Meier or product limit
+      * Mean Cumulative Function (MCF)
+   * Parametric
+      * Exponential
+      * Gaussian (Normal)
+      * Lognormal
+      * NHPP - Power Law
+      * NHPP - Loglinear
+      * Weibull
+   * Confidence Bounds
+      * One-sided (upper and lower)
+      * Two-sided
+      * Fisher matrix
+      * Likelihood ratio
+
+In addition to providing point estimates, bounds, and explanatory plots, the Survival model provides various statistical measures of goodness of fit.
 
 # A Brief History of RTK
 
