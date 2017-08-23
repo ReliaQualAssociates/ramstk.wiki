@@ -1,8 +1,7 @@
 The Reliability ToolKit (RTK) is an application to assist in the planning,
 documentation, and performance of reliability, availability, maintainability,
-and safety (RAMS) analyses.  Similar proprietary applications include `PTC's
-Winchill Product Risk and Reliability <https://www.ptc.com/en/product-lifecycle-management/windchill/product-risk-and-reliability>`_
-and `ReliaSoft's Synthesis Tools <http://www.reliasoft.com/products.htm>`_.
+and safety (RAMS) analyses.  Similar proprietary applications include [PTC's Windchill Product Risk and Reliability](https://www.ptc.com/en/product-lifecycle-management/windchill/product-risk-and-reliability)
+and [ReliaSoft's Synthesis Tools](http://www.reliasoft.com/products.htm).
 
 RTK is intended to be used to assist in managing a development program from 
 cradle to grave.  An RTK file (in actuality a database) is properly referred 
@@ -13,15 +12,15 @@ RTK operates on the concept of modules where each module "compartmentalizes"
 different aspects of an engineering development program.  Currently there are
 nine (9) RTK modules.  These are:
 
-    #. Revision
-    #. Function
-    #. Requirement
-    #. Hardware
-    #. Software
-    #. Testing
-    #. Validation
-    #. Incident
-    #. Survival
+    1. Revision
+    2. Function
+    3. Requirement
+    4. Hardware
+    5. Software
+    6. Testing
+    7. Validation
+    8. Incident
+    9. Survival
 
 Each of these modules and how to use them is discussed in detail in the RTK 
 user documentation.  In the remainder of this document, when <MODULE>, 
@@ -35,7 +34,7 @@ module in the actual source code.  For example:
 
 A brief description of the RTK modules follows.
 
-Revision
+## Revision
 -------------------------------------------------------------------------------
 The Revision module provides the "umbrella" under which all other modules are
 collected.  As such, every RTK Program must have at least one revision.  In
@@ -80,14 +79,14 @@ number of options for organizing the different variations in a product.  The
 key concept, regardless of how one chooses to organize, is that the remaining
 modules' content is specific to the Revision those modules are associated with.
 
-Function
+## Function
 -------------------------------------------------------------------------------
 The Function module is not required for a RTK Program.  If used, the Function
 module describes the required functionality of the system under development.
 Functions are qualitative engineering statements of what the system under 
 development is supposed to do.
 
-Requirement
+## Requirement
 -------------------------------------------------------------------------------
 The Requirement module is not required for a RTK Program.  If used, the 
 Requirement module documents and analyzes the requirements and specifications 
@@ -95,34 +94,34 @@ for the system under development.  Unlike Functions, Requirements and Specificat
 are quantitative engineering statements of what the system under development is 
 supposed to do and the bounds it must operate in when doing those things.
 
-Hardware
+## Hardware
 -------------------------------------------------------------------------------
 The Hardware module is not required for a RTK Program.  If used, the Hardware
 module documents 
 
-Software
+## Software
 -------------------------------------------------------------------------------
 The Software module is not required for a RTK Program.
 
-Testing
+## Testing
 -------------------------------------------------------------------------------
 The Testing module is not required for a RTK Program.
 
-Validation
+## Validation
 -------------------------------------------------------------------------------
 The Validation module is not required for a RTK Program.
 
-Incident
+## Incident
 -------------------------------------------------------------------------------
 The Incident module is not required for a RTK Program.
 
-Survival
+## Survival
 -------------------------------------------------------------------------------
 The Survival module is not required for a RTK Program.
 
 
 *******************************************************************************
-A Brief History of RTK
+# A Brief History of RTK
 *******************************************************************************
 
 The author and copyright holder of RTK, Doyle Rowland, is a practicing 
@@ -153,9 +152,8 @@ Linux.
 
 It was the first problem that gave genesis to RTK.  Mr. Rowland is a believer
 that engineering by spreadsheets and presentations is sloppy and error-prone.
-See page 191 of the `Columbia Accident Investigation Board Final Report 
-<http://s3.amazonaws.com/akamai.netstorage/anon.nasa-global/CAIB/CAIB_medres_full.pdf>`_
-for a discussion of engineering by viewgrpahs.  While spreadsheets are easy to 
+See page 191 of the [Columbia Accident Investigation Board Final Report](http://s3.amazonaws.com/akamai.netstorage/anon.nasa-global/CAIB/CAIB_medres_full.pdf)
+for a discussion of engineering by viewgraphs.  While spreadsheets are easy to 
 use, they are the incorrect tool for storing data; data should be stored in a 
 database.  To address this problem, Mr. Rowland began creating databases and 
 user-interfaces to perform the analyses typically performed with spreadsheets.
@@ -174,7 +172,7 @@ software development and programming, improving the RTK codebase as he gets
 smarter.
 
 *******************************************************************************
-## RTK Requirements
+# RTK Requirements
 *******************************************************************************
 
 To use RTK, the following Python packages must be installed and available in 
