@@ -47,31 +47,31 @@ represent a baseline system (Revision 0) and it's subsequent variations over
 time.  Some examples of how the revision concept might be used for different 
 systems are shown in the table below.
 
-+----------------------+----------------------------+
-|        System        |                            |
-|     (RTK Program)    |  Revision                  |
-+======================+============================+
-| F150                 | Model Year 2010            |
-|                      | Model Year 2011            |
-|                      | Model Year 2012            |
-|                      | et cetera                  |
-+----------------------+----------------------------+
-| Stryker Combat       | Infantry Carrier Vehicle   |
-| Vehicle              | Mobile Gun System          |
-|                      | Commander's Vehicle        |
-|                      | Medical Evacuation Vehicle |
-|                      | et cetera                  |
-+----------------------+----------------------------+
-| ROG Maximus          | Hero                       |
-| Motherboard          | Formula                    |
-|                      | Code                       |
-|                      | Alpha                      |
-+----------------------+----------------------------+
-| Linux Kernel         | 2.6.2                      |
-|                      | 2.6.4                      |
-|                      | 2.6.6                      |
-|                      | et cetera                  |
-+----------------------+----------------------------+
++----------------------+------------------------------+
+|        System        |                              |
+|     (RTK Program)    |  Revision                    |
++======================+==============================+
+| F150                 | * Model Year 2010            |
+|                      | * Model Year 2011            |
+|                      | * Model Year 2012            |
+|                      | * et cetera                  |
++----------------------+------------------------------+
+| Stryker Combat       | * Infantry Carrier Vehicle   |
+| Vehicle              | * Mobile Gun System          |
+|                      | * Commander's Vehicle        |
+|                      | * Medical Evacuation Vehicle |
+|                      | * et cetera                  |
++----------------------+------------------------------+
+| ROG Maximus          | * Hero                       |
+| Motherboard          | * Formula                    |
+|                      | * Code                       |
+|                      | * Alpha                      |
++----------------------+------------------------------+
+| Linux Kernel         | * 2.6.2                      |
+|                      | * 2.6.4                      |
+|                      | * 2.6.6                      |
+|                      | * et cetera                  |
++----------------------+------------------------------+
 
 Thus, Ford could have a single RTK Program database for the F150 with one
 revision for each model year.  Conversely, Ford could choose to have a separate
@@ -90,9 +90,10 @@ development is supposed to do.
 Requirement
 -------------------------------------------------------------------------------
 The Requirement module is not required for a RTK Program.  If used, the 
-Requirement module documents and analyzes the requirements for the system
-under development.  Unlike Functions, Requirements are quantitative
-engineering statements of what the system under development is supposed to do.
+Requirement module documents and analyzes the requirements and specifications 
+for the system under development.  Unlike Functions, Requirements and Specifications
+are quantitative engineering statements of what the system under development is 
+supposed to do and the bounds it must operate in when doing those things.
 
 Hardware
 -------------------------------------------------------------------------------
