@@ -17,10 +17,10 @@ RTK operates on the concept of modules where each module "compartmentalizes" dif
 
 Each of these modules and how to use them is discussed in detail in the RTK user documentation.  In the remainder of this document, when \<MODULE\>, \<Module\>, or \<module\> is used, these would be replaced by the name of the RTK module in the actual source code.  For example:
 
-   * <MODULE> would be replaced by REVISION (<MODULE> -> REVISION)
-   * <Module> would be replaced by Revision 
-     ('selected<Module>' -> 'selectedRevision').
-   * <module> would be replaced by revision (_dtc_<module> -> _dtc_revision)
+   * \<MODULE\> would be replaced by REVISION (\<MODULE\> -> REVISION)
+   * \<Module\> would be replaced by Revision 
+     ('selected\<Module\>' -> 'selectedRevision').
+   * \<module\> would be replaced by revision (\_dtc_\<module\> -> \_dtc_revision)
 
 A brief description of the RTK modules follows.
 
@@ -56,6 +56,8 @@ Thus, Ford could have a single RTK Program database for the F150 with one revisi
 
 ## Function
 The Function module is not required for a RTK Program.  If used, the Function module describes the required functionality of the system under development.  Functions are qualitative engineering statements of what the system under development is supposed to do.
+
+
 
 ## Requirement
 The Requirement module is not required for a RTK Program.  If used, the Requirement module documents and analyzes the requirements and specifications for the system under development.  Unlike Functions, Requirements and Specifications are quantitative engineering statements of what the system under development is supposed to do and the bounds it must operate within when doing those things.
