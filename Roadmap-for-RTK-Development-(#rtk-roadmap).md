@@ -1,5 +1,3 @@
-#rtk-roadmap
-
 The RTK Project uses [semantic versioning](http://semver.org/); that is, an RTK
 version follows the pattern:
 
