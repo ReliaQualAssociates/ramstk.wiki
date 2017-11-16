@@ -118,8 +118,6 @@ The Hardware module also documents various analyses associated with hardware rel
 
 In addition to these analyses, the Hardware module also captures other information related to the hardware in the system.  For example, manufacturer, part numbers, national stock numbers, etc.
 
-In addition to these analyses, the Hardware module also captures other information related to the hardware in the system.  For example, manufacturer, part numbers, national stock numbers, etc.
-
 ## Software
 The Software module is not required for a RTK Program.  If used, the Software module documents the structure of the system being analyzed (i.e., engineering BoM) as well as various analyses associated with software quality.  The current analyses are those documented in \<ADD REPORT REFERENCE\>.
 
