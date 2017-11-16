@@ -55,28 +55,68 @@ time.  Some examples of how the revision concept might be used for different sys
 Thus, Ford could have a single RTK Program database for the F150 with one revision for each model year.  Conversely, Ford could choose to have a separate RTK Program database for each model year with a single revision.  There are a number of options for organizing the different variations in a product.  The key concept, regardless of how one chooses to organize, is that the remaining modules' content is specific to the Revision those modules are associated with.
 
 ## Function
-The Function module is not required for a RTK Program.  If used, the Function module describes the required functionality of the system under development.  Functions are qualitative engineering statements of what the system under development is supposed to do.
+The Function module is not required for an RTK Program.  If used, the Function module describes the required functionality of the system under development.  Functions are qualitative engineering statements of what the system under development is supposed to do.
 
+Functions can be decomposed into sub-functions.  These sub-functions would be those required to ensure the top-level, parent function is successful.  Sub-functions can be further decomposed.  For example:
 
+    Function --> Provide system pressure control.
+        Sub-Function --> Maintain system pressure <= 1200 psig.
+            Sub-Sub-Function --> Relieve pressure at 1150 psig.
+            Sub-Sub-Function --> Vent pressure at 1050 psig.
+        Sub-Function --> Maintain system pressure > 250 psig.
+
+In the Function module, matrices are provided to show the hardware and software item(s) that are required to accomplish each function, sub-function, etc.  There is also a matrix showing the validation test(s) that demonstrate the design accomplishes each function.
+
+In each matrix, the Functions are listed in the rows while the cross-reference module is listed in the columns.  This results in an M x N grid.  Each cell in the grid will contain either a blank, a 'P', or a 'C'.  The blank indicates the column item has no role in accomplishing the Function.  The 'P' indicates the column item is partially responsible for accomplishing the Function and the 'C' indicates complete responsibility.
+
+For example, the matrix below shows that HW 1 and HW 2 each partially accomplish the first function, HW1 completely accomplishes pressure relief while HW2 completely accomlishes pressure venting.  The two hardware items play no role in accomplishing the other functions.
+
+                                          | HW 1 | HW 2 |
+    --------------------------------------+-------------+
+    Provide system pressure control       |  P   |  P   |
+    --------------------------------------+-------------+
+    Maintain system pressure <= 1200 psig |      |      |
+    --------------------------------------+-------------+
+    Relieve pressure at 1150 psig         |      |  C   |
+    --------------------------------------+-------------+
+    Vent pressure at 1050 psig            |  C   |      |
+    --------------------------------------+-------------+
+    Maintain system pressure > 250 psig   |      |      |
+    --------------------------------------+-------------+
 
 ## Requirement
-The Requirement module is not required for a RTK Program.  If used, the Requirement module documents and analyzes the requirements and specifications for the system under development.  Unlike Functions, Requirements and Specifications are quantitative engineering statements of what the system under development is supposed to do and the bounds it must operate within when doing those things.
+The Requirement module is not required for an RTK Program.  If used, the Requirement module documents and analyzes the requirements and specifications for the system under development.  Unlike Functions, Requirements and Specifications are quantitative engineering statements of what the system under development is supposed to do and the bounds it must operate within when doing those things.
+
+Requirements and specifications are typically derived from stakeholder (customer) inputs.  This should include external as well as internal stakeholder (customers).  The Requirement module included the capability of capturing stakeholder inputs, prioritizing those inputs, and ultimately developing an engineering requirement or specification.
+
+Within the Requirement module, it is possible to link the requirement or specification to the verification and validation (V\&V) task that will ensure the final design satisfies the requirement or specification.  Since stakeholder inputs can be linked to the engineering requirement or specification, it is possible to identify the V\&V task that ensures a particular stakeholder input is met by the final design.
 
 ## Hardware
-The Hardware module is not required for a RTK Program.  If used, the Hardware module documents the structure of the system being analyzed (i.e., engineering BoM) as well as various analyses associated with hardware reliability.  The current analyses include:
+The Hardware module is not required for an RTK Program.  If used, the Hardware module documents the structure of the system being analyzed Similar to the Function module, the Hardware module provides a hierarchical listing of hardware items comprising the system under development.  This format is commonly referred to as a Bill of Materials (BoM).  The hierarchy understood by RTK is as follows:
 
-   * Reliability Allocation \& Apportionment
-   * Hazards Analysis
-   * Reliability Assessments (Predictions)
+    System
+        Sub-System
+            Assembly
+                Sub-Assembly
+                    Module
+                        Part (component)
+
+The Hardware module also documents various analyses associated with hardware reliability.  Currently supported analyses are:
+
+    * Reliability Allocation \& Apportionment
+    * Hazards Analysis
+    * Reliability Assessments (Predictions)
       * MIL-HDBK-217F, Notice 2 Parts Count
       * MIL-HDBK-217F, Notice 2 Part Stress
       * NSWC-11
       * User-defined MTBF or failure rate
       * Statistical distributions
-   * Failure Mode, Effects, and Criticality Analysis
+    * Failure Mode, Effects, and Criticality Analysis
       * MIL-STD-1629A, Task 102 criticality
       * Risk Priority Number (RPN)
-   * Damage Modeling/Physics of Failure
+    * Damage Modeling/Physics of Failure
+
+In addition to these analyses, the Hardware module also captures other information related to the hardware in the system.  For example, manufacturer, part numbers, national stock numbers, etc.
 
 In addition to these analyses, the Hardware module also captures other information related to the hardware in the system.  For example, manufacturer, part numbers, national stock numbers, etc.
 
