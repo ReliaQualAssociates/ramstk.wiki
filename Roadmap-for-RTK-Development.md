@@ -1,26 +1,57 @@
-*******************************************************************************
-Roadmap for RTK
-*******************************************************************************
-.. _roadmap:
-Release 1.0.0
-===============================================================================
+# Roadmap for RTK
 
-In it's present state, RTK is considered beta software.  Release 1.0.0 is
-currently scheduled for release on January 1, 2018.  This first public release
-will provide the following functionality:
+***
 
+The RTK Project uses [semantic versioning](http://semver.org/); that is, an RTK
+version follows the pattern:
+
+    MAJOR.MINOR.PATCH
+
+The RTK release cycle is based on calendar quarters with a minor release planned
+for each quarter.  Major releases will be timed to take the place of a minor
+release.  Patch releases occur when they are needed.  Releases are scheduled to 
+occur on the last Friday of the quarter with the exception of patch releases which
+will occur as soon as the release is ready. Thus, for 2018, the following would be 
+a reasonable release schedule:
+
+    March 30, 2018 - Release 1.0.0
+    June 29, 2018 - Release 1.1.0
+    September 31, 2018 - Release 1.2.0
+    December 31, 2018 - Release 1.3.0
+
+The following sections describe the current content planned for each release.  With 
+the exception of release 1.0.0, the planned functionality for each release is likely
+to change based on user feedback.
+
+## Release 1.0.0
+
+***
+
+In it's present state, RTK is considered alpha software.  GitHub projects are 
+created for each major or minor release.  The first public release is 1.0.0; see 
+the Release 1.0.0 Project for the currently scheduled date for Release 1.0.0.  
+This first public release will provide the following functionality:
+
+    * Revision Module
+        * Failure definitions to use throughout the product's lifecycle
+        * Usage profile definition
+            * Mission
+            * Mission phase
+            * Environmental conditions expected during each mission phase
     * Function Module
         * Functional decomposition
         * Functional FMEA
+            * Functional failure modes
+            * Existing controls, if any, to minimize likelihood or consequence of failure mode
+            * Required actions, if any, to minimize likelihood or consequence of failure mode
         * Reliability analysis of system functions
-        * Hardware/Function matrix
-        * Software/Function matrix
-        * Development Testing/Function matrix
+        * Function/Hardware matrix; which hardware items implement each function
+        * Function/Software matrix; which software items implement each function
+        * Function/Development Testing matrix; which developmental test will verify each function
     * Requirements Module
         * Stakeholder input prioritization
         * Requirement development
-        * Analysis of requirement for clarity, completeness, consistency, and
-          verifiability
+        * Analysis of requirement for clarity, completeness, consistency, and verifiability
     * Hardware Module
         * Reliability allocation
             * Equal apportionment
@@ -37,9 +68,13 @@ will provide the following functionality:
             * RPN
             * MIL-STD-1629A, Task 102
         * Physics of failure analysis
+            * Used for input for ALT design
+            * Used for input for robust design analysis (future feature)
     * Software Module
         * Risk analysis
         * Test planning
+            * Identify most appropriate test techniques
+            * Based on risk, budget, or schedule
         * Reliability estimation
     * Test Module
         * Reliability growth
@@ -77,22 +112,18 @@ will provide the following functionality:
             * Fisher Matrix
             * Likelihood
 
-Release 1.1.0
-===============================================================================
+### Release 1.1.0
 
-Release 1.1.0, currently scheduled for April 1, 2018, will add the following
-functionality:
+Release 1.1.0 is planning to add the following functionality:
 
     * RTK
         * MySQL/MariaDB support
     * Hardware Module
         * Reliability Centered Maintenance (RCM)
 
-Release 1.2.0
-===============================================================================
+### Release 1.2.0
 
-Release 1.2.0, currently scheduled for July 1, 2018, will add the following
-functionality:
+Release 1.2.0 is planning to add the following functionality:
 
     * Test Module
         * Accelerated Life Test (ALT)
@@ -105,11 +136,9 @@ functionality:
         * One- and two-sided confidence bounds
             * Bootstrap
 
-Release 1.3.0
-===============================================================================
+### Release 1.3.0
 
-Release 1.3.0, currently scheduled for October 1, 2018, will add the following
-functionality:
+Release 1.3.0 is planning to add the following functionality:
 
     * Hardware Module
         * PFMEA
@@ -119,11 +148,9 @@ functionality:
             * Feasibility
             * Assessment
 
-Release 1.4.0
-===============================================================================
+### Release 1.4.0
 
-Release 1.4.0, currently scheduled for January 1, 2019, will add the following
-functionality:
+Release 1.4.0 is planning to add the following functionality:
 
     * Test Module
         * Highly Accelerated Lift Test/Highly Accelerated Stress Screening 
@@ -132,11 +159,9 @@ functionality:
             * Feasibility
             * Assessment
 
-Release 1.5.0
-===============================================================================
+### Release 1.5.0
 
-Release 1.5.0, currently scheduled for April 1, 2019, will add the following
-functionality:
+Release 1.5.0 is planning to add the following functionality:
 
     * Test Module
         * Reliability Demonstration/Qualification Test (RDT/RQT)
@@ -148,11 +173,9 @@ functionality:
             * Feasibility
             * Assessment
 
-Release 1.6.0
-===============================================================================
+### Release 1.6.0
 
-Release 1.6.0, currently scheduled for July 1, 2019, will add the following
-functionality:
+Release 1.6.0 is planning to add the following functionality:
 
     * Cost Analysis Module (NEW!)
         * Internal rate of return (IRR)
@@ -162,8 +185,9 @@ functionality:
     * Hardware Module
         * Robust design
 
-Release 2.0.0
-===============================================================================
+## Release 2.0.0
+
+***
 
 Release 2.0.0, the first major upgrade, currently has no scheduled release 
 date.  The planned additions for release 2.0.0 are graphical analyses.  These
@@ -182,8 +206,7 @@ Reliability block diagrams and fault tree analysis are the top priority
 graphical analyses.  Others will be included as time permits or will be added
 in subsequent releases.
 
-Beyond Release 2.0.0
-===============================================================================
+### Beyond Release 2.0.0
 
 Longer term 
 
