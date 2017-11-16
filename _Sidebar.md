@@ -1,1 +1,0 @@
-[[Welcome to the Wiki|Welcome-to-the-Reliability-ToolKit-Wiki!]]
