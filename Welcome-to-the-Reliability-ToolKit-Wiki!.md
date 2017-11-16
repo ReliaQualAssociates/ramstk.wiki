@@ -1,5 +1,3 @@
-# Welcome to the Reliability ToolKit Wiki!
-
 The *R*eliability *T*ool*K*it (RTK) is an application to assist in the management and performance of various reliability, availability, maintainability, and safety (RAMS) analyses.  RTK is similar to the PTC Windchill Quality (formerly Relex) and ReliaSoft line of products.  However, unlike these proprietary software packages, RTK is open-source and operates on Linux as well as Windows machines.
 
 RTK is developed on a Linux machine; running either Slackware (workstation) or Scientific (laptop) Linux.  However, RTK should run on any Windows version from XP to 10.  That said, RTK does not get the same amount of testing on Windows platforms as it does on Linux platforms.
