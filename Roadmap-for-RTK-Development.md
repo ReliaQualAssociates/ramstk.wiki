@@ -25,7 +25,8 @@ to change based on user feedback.
 
 In it's present state, RTK is considered alpha software.  GitHub projects are 
 created for each major or minor release.  The first public release is 1.0.0; see 
-the Release 1.0.0 Project for the currently scheduled date for Release 1.0.0.  
+the [Release 1.0.0 Project](https://github.com/weibullguy/rtk/projects) for the currently scheduled date for Release 1.0.0.  
+
 This first public release will provide the following functionality:
 
 * Revision Module
