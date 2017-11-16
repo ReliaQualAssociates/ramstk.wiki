@@ -1,7 +1,3 @@
-# Roadmap for RTK
-
-***
-
 The RTK Project uses [semantic versioning](http://semver.org/); that is, an RTK
 version follows the pattern:
 
@@ -23,7 +19,7 @@ The following sections describe the current content planned for each release.  W
 the exception of release 1.0.0, the planned functionality for each release is likely
 to change based on user feedback.
 
-## Release 1.0.0
+# Release 1.0.0
 
 ***
 
@@ -112,7 +108,7 @@ This first public release will provide the following functionality:
             * Fisher Matrix
             * Likelihood
 
-### Release 1.1.0
+## Release 1.1.0
 
 Release 1.1.0 is planning to add the following functionality:
 
@@ -121,7 +117,7 @@ Release 1.1.0 is planning to add the following functionality:
     * Hardware Module
         * Reliability Centered Maintenance (RCM)
 
-### Release 1.2.0
+## Release 1.2.0
 
 Release 1.2.0 is planning to add the following functionality:
 
@@ -136,7 +132,7 @@ Release 1.2.0 is planning to add the following functionality:
         * One- and two-sided confidence bounds
             * Bootstrap
 
-### Release 1.3.0
+## Release 1.3.0
 
 Release 1.3.0 is planning to add the following functionality:
 
@@ -148,7 +144,7 @@ Release 1.3.0 is planning to add the following functionality:
             * Feasibility
             * Assessment
 
-### Release 1.4.0
+## Release 1.4.0
 
 Release 1.4.0 is planning to add the following functionality:
 
@@ -159,7 +155,7 @@ Release 1.4.0 is planning to add the following functionality:
             * Feasibility
             * Assessment
 
-### Release 1.5.0
+## Release 1.5.0
 
 Release 1.5.0 is planning to add the following functionality:
 
@@ -173,7 +169,7 @@ Release 1.5.0 is planning to add the following functionality:
             * Feasibility
             * Assessment
 
-### Release 1.6.0
+## Release 1.6.0
 
 Release 1.6.0 is planning to add the following functionality:
 
@@ -185,7 +181,7 @@ Release 1.6.0 is planning to add the following functionality:
     * Hardware Module
         * Robust design
 
-## Release 2.0.0
+# Release 2.0.0
 
 ***
 
@@ -206,7 +202,7 @@ Reliability block diagrams and fault tree analysis are the top priority
 graphical analyses.  Others will be included as time permits or will be added
 in subsequent releases.
 
-### Beyond Release 2.0.0
+## Beyond Release 2.0.0
 
 Longer term 
 
