@@ -18,49 +18,49 @@ RTK stakeholders can provide their input by submitting a ticket.  Bug reports ar
         3. The Requirement/Specification module shall provided the ability to perform requirements analysis.
     4. Hardware
         1. The Hardware module shall provide the ability to perform RAMS analyses:
-            1. Reliability allocation and apportionment shall be supported.
+            * Reliability allocation and apportionment shall be supported.
                 * Equal apportionment shall be supported.
                 * AGREE apportionment shall be supported.
                 * ARINC apportionment shall be supported.
                 * Feasibility of Objectives shall be supported.
-            2. Hazards analysis shall be supported.
-            3. Reliability predictions/assessments shall be supported.
+            * Hazards analysis shall be supported.
+            * Reliability predictions/assessments shall be supported.
                 * Similar item analysis shall be supported.
                 * MIL-HDBK-217F, Notice 2 Parts Count shall be supported.
-                    I.4.1.3.3 MIL-HDBK-217F, Notice 2 Parts Stress shall be supported.
-                    I.4.1.3.4 NSWC-11 (Mechanical) shall be supported.
-                    I.4.1.3.5 User-specified hazard rate shall be supported.
-                    I.4.1.3.6 User-specified mean time between failure (MTBF) shall be supported.
-                    I.4.1.3.7 Parametric statistical distribution at time (T) shall be supported.
-                    I.4.1.3.8 An RTK Program shall support mixing of these methodologies.
-                I.4.1.4 (Design) Failure Mode and Effects Analysis shall be supported.
-                I.4.1.5 Criticality Analysis (FMECA) shall be supported.
-                    I.4.1.5.1 MIL-STD-1629A, Task 102 shall be supported.
-                    I.4.1.5.2 Risk Priority Number (RPN) shall be supported.
-                I.4.1.6 Physics of Failure (PoF) (a.k.a. Damage Modeling) shall be supported.
-                I.4.1.7 Robust Design may be supported.
-                I.4.1.8 Reliability Block Diagrams (RBD) may be supported.
-                I.4.1.9 Fault Tree Analysis (FTA) may be supported.
-                I.4.1.10 Reliability Centered Maintenance (RCM) may be supported.
-                I.4.1.11 Preventive Maintenance Optimization (PMO) may be supported.
-        I.5 Software
-        I.6 Testing
-            I.6.1 The testing module shall support planning and evaluation of the following types of test:
-                I.6.1.1 Accelerated Life Testing (ALT) may be supported.
-                I.6.1.2 Environmental stress screening (ESS) may be supported.
-                I.6.1.3 Highly Accelerated Life Testing (HALT) may be supported.
-                I.6.1.4 Highly Accelerated Stress Screening (HASS) may be supported.
-                I.6.1.5 Reliability Growth Testing (RGT) shall be supported.
-                    I.6.1.5.1 The Duane model shall be supported.
-                    I.6.1.5.2 The Crow-AMSAA model shall be supported.
-                    I.6.1.5.3 The Crow Extended model may be supported.
-                    I.6.1.5.4 The SPLAN model may be supported.
-                    I.6.1.5.5 The SSPLAN model may be supported.
-                I.6.1.6 Reliability Demonstration/Qualification Testing (RDT/RQT) may be supported.
-                I.6.1.7 Production Reliability Assessment Testing (PRAT) may be supported.
-        I.7 Validation
-        I.8 Incident
-        I.9 Survival
+                * MIL-HDBK-217F, Notice 2 Parts Stress shall be supported.
+                * NSWC-11 (Mechanical) shall be supported.
+                * User-specified hazard rate shall be supported.
+                * User-specified mean time between failure (MTBF) shall be supported.
+                * Parametric statistical distribution at time (T) shall be supported.
+                * An RTK Program shall support mixing of these methodologies.
+            * (Design) Failure Mode and Effects Analysis shall be supported.
+            * Criticality Analysis (FMECA) shall be supported.
+                  * MIL-STD-1629A, Task 102 shall be supported.
+                  * Risk Priority Number (RPN) shall be supported.
+            * Physics of Failure (PoF) (a.k.a. Damage Modeling) shall be supported.
+            * Robust Design may be supported.
+            * Reliability Block Diagrams (RBD) may be supported.
+            * Fault Tree Analysis (FTA) may be supported.
+            * Reliability Centered Maintenance (RCM) may be supported.
+            * Preventive Maintenance Optimization (PMO) may be supported.
+    5. Software
+    6. Testing
+        1. The testing module shall support planning and evaluation of the following types of test:
+            * Accelerated Life Testing (ALT) may be supported.
+            * Environmental stress screening (ESS) may be supported.
+            * Highly Accelerated Life Testing (HALT) may be supported.
+            * Highly Accelerated Stress Screening (HASS) may be supported.
+            * Reliability Growth Testing (RGT) shall be supported.
+                * The Duane model shall be supported.
+                * The Crow-AMSAA model shall be supported.
+                * The Crow Extended model may be supported.
+                * The SPLAN model may be supported.
+                * The SSPLAN model may be supported.
+            * Reliability Demonstration/Qualification Testing (RDT/RQT) may be supported.
+            * Production Reliability Assessment Testing (PRAT) may be supported.
+    7. Validation
+    8. Incident
+    9. Survival
 
 ## Application Architecture
 
@@ -80,186 +80,140 @@ RTK stakeholders can provide their input by submitting a ticket.  Bug reports ar
             * Data access object (dao.DAO)
             * GTK widget functions (gui.gtk.Widgets)
         3. All (data) models shall satisfy the following:
-            1. Models shall be Python classes.
-            2. Models shall be named \<Module\>DataModel.
-            3. Models shall have the attributes summarized in the following table.
+            * Models shall be Python classes.
+            * Models shall be named \<Module\>DataModel.
+            * Models shall have the attributes summarized in the following table.
 
-| Attribute |           Purpose                                                               | Default |  Scope   |
-| :-------: | :------------------------------------------------------------------------------ | :-----: | :------: |
-| last_id   | Keep track of the last used <MODULE> ID.                                        | None    | Instance |
-| dao       | The Data Access Object used to communicate with the RTK Program database.       | Assigned| Instance |
-| tree      | Tree() to hold references to each of the records from the RTK Program database. | Tree()  | Class    |
+            | Attribute | Purpose                                                               | Default |  Scope   |
+            | :-------: | :-------------------------------------------------------------------- | :-----: | :------: |
+            | last_id   | Keep track of the last used \<MODULE\> ID.                            | None    | Instance |
+            | dao       | The Data Access Object used to communicate with the RTK Program database. | Assigned| Instance |
+            | tree      | Tree() to hold references to each of the records from the RTK Program database. | Tree()  | Class    |
 
-      II.3.4 The tree variable shall use the <module>_id as the Node identifier.  
-      II.3.5 The Nodes in the tree variable shall contain an instance of one of the RTK<Module> objects as it's data element.
-      II.3.6 The model shall be responsible for database interactions via the DAO class.
-      II.3.7 All models shall have the following, minimum, methods:
+        4. The tree variable shall use the \<module\>_id as the Node identifier.  
+        5. The Nodes in the tree variable shall contain an instance of one of the RTK\<Module\> objects as it's data element.
+        6. The model shall be responsible for database interactions via the DAO class.
+        7. All models shall have the following, minimum, methods:
+            * \_\_init\_\()
+            * select(\<module\>_id)
+            * select_all(\<parent\>_id)
+            * insert()
+            * delete()
+            * update(\<module\>_id)
+            * update_all()
+            1. The \_\_init\_\_() Method shall satisfy the following:
+                * The \_\_init\_\_() method shall initialize all private and public instance attributes.
+            2. The select() methods shall satisfy the following:
+                * The select() method shall retrieve a single record from the open RTK Program database.  The record retrieved shall be the record with the primary key equal to \<module\>_id, where \<module\> is from this :ref:`_module_list` list.  The select() method actually retrieves the object from the \<MODULE\> tree whose node ID is equal to the \<module\>_id.
+                * The select() method shall return a (int, str) tuple where the first element is the error code and the second element is the associated error message.
+            3. The select_all() method shall satisfy the following:
+                * The select_all() method shall retrieve all the records for the specific \<MODULE\> from the open RTK Program database.  
+                * If the requested records are dependent on another module, the select_all() method shall be passed the \<parent\>_id.
+                * The select_all() method shall create a treelib Tree() holding the RTK<Module> instance for each database record.  The Tree() will contain either a flat list or hierarchical list depending on the nature of the RTK module in question.
+                * The select_all() method shall return a (int, str) tuple where the first element is the error code and the second element is the associated error message.
+                * The select_all() method shall send the "opened\<Module\>" message.
+            4. The insert() method shall satisfy the following:
+                * The insert() method shall add a new record to the appropriate RTK Program database table and insert it into the \<Module\> Tree().
+                * The insert() method shall return a (int, str) tuple where the first element is the error code and the second element is the associated error message.
+                * insert() method shall send the 'added\<Module\>' message.
+            5. The delete() method shall satisfy the following:
+                * The delete() method shall delete the record from table RTK\<Module\> whose \<module\>_id is equal to that passed.
+                * The delete() method shall also remove the deleted item from the \<Module\> Tree().
+                * The delete() method shall return a (int, str) tuple where the first element is the error code and the second element is the associated error message.
+            6. The update() method shall satisfy the following:
+                * The update() method shall save the current values of \<Module\> attributes to the open RTK Program database for the record associated with \<module\>_id.  
+                * The update() method shall return a (int, str) tuple where the first element is the error code and the second element is the associated error message.
+            7. The update_all() method shall satisfy the following:
+                * The update_all() method shall save the current value of all the \<Module\> attributes to the open RTK Program database.
+                * The update_all() method shall return a (int, str) tuple where the first element is the error code and the second element is the associated error message.
+            8. In addition to those methods described above, an RTK model class can have other methods and functions as necessary to perform all anticipated tasks.
+                * calculate()
+                * calculate_availability()
+                * calculate_cost()
+                * calculate_hazard_rate()
+                * calcualte_mtbf()
+                * calculate_reliability()
+                1. These methods and functions should return whatever is appropriate and necessary.
+    4. All (data) controllers shall satisfy the following:
+        1. Controllers shall be Python classes.
+        2. Controllers shall be named <Module>DataController.
+        3. Controllers shall have the attributes summarized in the following table.
 
-         * __init__()
-         * select(<module>_id)
-         * select_all(<parent>_id)
-         * insert()
-         * delete()
-         * update(<module>_id)
-         * update_all()
+            |   Attribute     |           Purpose                                                | Default |  Scope   |
+            | :-------------: | :--------------------------------------------------------------- | :-----: | :------: |
+            | _test           | Suppress code during tests.                                      | False   | Instance |
+            | _configuration  | Current instance of the RTK Configuration object.                | Assigned| Instance |
+            | _dtm_data_model | The data model associated with the controller.                   | Model() | Instance |
+  
+        4. The controller shall be responsible for logging (DEBUG, IMPORT, and USER) messages from its associated model.
+        5. The controller shall be responsible for publishing pypubsub messages.
+        6. The controller shall publish pypubsub messages after writing the success message to the user log.
+        7. All controllers shall have the following, minimum, methods:
+            * \_\_init\_\_()
+            * request_select(\<MODULE\>_id)
+            * request_select_all()
+            * request_insert(\<MODULE\>)
+            * request_delete(\<MODULE\)
+            * request_update(\<MODULE\>_id)
+            * request_update_all()
+            1. The \_\_init\_\_() method shall satisfy the following:
+                * The \_\_init\_\_() method shall initialize all private and public instance attributes.
+            2. The request_select() method shall satisfy the following:
+                * The request_select() method shall return False on success or True if an error is encountered.
+                * The request_select() method shall log all success messages returned by the model's select() method to the RTK User log.
+                * The request_select() method shall log all failure messages returned by the model's select() to the RTK Debug log.
+            3. The request_select_all() method shall satisfy the following:
+                * The request_select_all() method shall return False on success or True if an error is encountered.
+                * The request_select_all() method shall log all success messages returned by the model's select_all() method to the RTK User log.
+                * The request_select_all() method shall log all failure messages returned by the model's select_all() to the RTK Debug log.
+            4. The request_insert() method shall satisfy the follwing:
+                * The request_insert() method shall return False on success or True if an error is encountered.
+                * The request_insert() method shall log all success messages returned by the model's insert() method to the RTK User log.
+                * The request_insert() method shall log all failure messages returned by the model's insert() to the RTK Debug log.
+                * The request_insert() method shall publish the 'inserted\<Module\>' message.
+            5. The request_delete() method shall satisfy the following:
+                * The request_delete() method shall return False on success or True if an error is encountered.
+                * The request_delete() method shall log all success messages returned by the model's delete() method to the RTK User log.
+                * The request_delete() method shall log all failure messages returned by the model's delete() to the RTK Debug log.
+                * The request_delete() method shall publish the 'deleted\<Module\>' message.
+            6. The request_update() method shall satisfy the following:
+                * The request_update() method shall return False on success or True if an error is encountered.
+                * The request_update() method shall log all success messages returned by the model's update() method to the RTK User log.
+                * The request_update() method shall log all failure messages returned by the model's update() to the RTK Debug log.
+                * The request_update() method shall publish the 'updated\<Module\>' message.
+            7. The request_update_all() method shall satisfy the following:
+                * The request_update_all() method shall return False on success or True if an error is encountered.
+                * The request_update_all() method shall log all success messages returned by the model's update_all() method to the RTK User log.
+                * The request_update_all() method shall log all failure messages returned by the model's update_all() to the RTK Debug log.
+            8. In addition to those methods described in the previous sections, an RTK controller class can have other methods and functions as necessary to perform all anticipated tasks.
+                * request_calculate()
+                * request_calculate_availability()
+                * request_calculate_cost()
+                * request_calculate_hazard_rate()
+                * request_calculate_mtbf()
+                * request_calculate_reliability()
+                1. These methods and functions should return whatever is appropriate and necessary.
 
-         II.3.7.1 The __init__() Method shall satisfy the following:
-
-            II.3.7.1.1 The __init__() method shall initialize all private and public instance attributes.
-
-         II.3.7.2 The select() methods shall satisfy the following:
-
-            II.3.7.2.1 The select() method shall retrieve a single record from the open RTK Program database.  The record retrieved shall be the record with the primary key equal to <module>_id, where <module> is from this :ref:`_module_list` list.  The select() method actually retrieves the object from the <MODULE> tree whose node ID is equal to the <module>_id.
-            II.3.7.2.2 The select() method shall return a (int, str) tuple where the first element is the error code and the second element is the associated error message.
-
-         II.3.7.3 The select_all() method shall satisfy the following:
-
-            II.3.7.3.1 The select_all() method shall retrieve all the records for the specific <MODULE> from the open RTK Program database.  
-            II.3.7.3.2 If the requested records are dependent on another module, the select_all() method shall be passed the <parent>_id.
-            II.3.7.3.3 The select_all() method shall create a treelib Tree() holding the RTK<Module> instance for each database record.  The Tree() will contain either a flat list or hierarchical list depending on the nature of the RTK module in question.
-            II.3.7.3.4 The select_all() method shall return a (int, str) tuple where the first element is the error code and the second element is the associated error message.
-            II.3.7.3.5 The select_all() method shall send the "opened<MODULE>" message.
-
-         II.3.7.4 The insert() method shall satisfy the following:
-
-            II.3.7.4.1 The insert() method shall add a new record to the appropriate RTK Program database table and insert it into the <Module> Tree().
-            II.3.7.4.2 The insert() method shall return a (int, str) tuple where the first element is the error code and the second element is the associated error message.
-            II.3.7.4.3 The insert() method shall send the 'added<Module>' message.
-
-         II.3.7.5 The delete() method shall satisfy the following:
-
-            II.3.7.5.1 The delete() method shall delete the record from table RTK<Module> whose <module>_id is equal to that passed.
-            II.3.7.5.2 The delete() method shall also remove the deleted item from the <Module> Tree().
-            II.3.7.5.3 The delete() method shall return a (int, str) tuple where the first element is the error code and the second element is the associated error message.
-
-         II.3.7.6 The update() method shall satisfy the following:
-
-            II.3.7.6.1 The update() method shall save the current values of <Module> attributes to the open RTK Program database for the record associated with <module>_id.  
-            II.3.7.6.2 The update() method shall return a (int, str) tuple where the first element is the error code and the second element is the associated error message.
-
-         II.3.7.7 The update_all() method shall satisfy the following:
-
-            II.3.7.7.1 The update_all() method shall save the current value of all the <Module> attributes to the open RTK Program database.
-            II.3.7.7.2 The update_all() method shall return a (int, str) tuple where the first element is the error code and the second element is the associated error message.
-
-         II.3.7.8 In addition to those methods described above, an RTK model class can have other methods and functions as necessary to perform all anticipated tasks.
-
-            * calculate()
-            * calculate_availability()
-            * calculate_cost()
-            * calculate_hazard_rate()
-            * calcualte_mtbf()
-            * calculate_reliability()
-
-            II.3.7.8.1 These methods and functions should return whatever is appropriate and necessary.
-
-   II.4 All (data) controllers shall satisfy the following:
-
-      II.4.1 Controllers shall be Python classes.
-      II.4.2 Controllers shall be named <Module>DataController.
-      II.4.3 Controllers shall have the attributes summarized in the following table.
-
-         ||   Attribute     ||           Purpose           || Default ||  Scope   ||
-         ||     Name        ||                             ||  Value  ||          ||
-         || _test           || Suppress code during tests. || False   || Instance ||
-         || _configuration  || Current instance of the RTK || Assigned|| Instance ||
-         ||                 || Configuration object.       ||         ||          ||
-         || _dtm_data_model || The data model associated   || Model() || Instance ||
-         ||                 || the controller.             ||         ||          ||
-
-      II.4.4 The controller shall be responsible for logging (DEBUG, IMPORT, and USER) messages from its associated model.
-      II.4.5 The controller shall be responsible for publishing pypubsub messages.
-      II.4.6 The controller shall publish pypubsub messages after writing the success message to the user log.
-      II.4.7 All controllers shall have the following, minimum, methods:
-
-         * __init__()
-         * request_select(<MODULE>_id)
-         * request_select_all()
-         * request_insert(<MODULE>)
-         * request_delete(<MODULE>)
-         * request_update(<MODULE>_id)
-         * request_update_all()
-
-         II.4.7.1 The __init__() method shall satisfy the following:
-
-            II.4.7.1.1 The __init__() method shall initialize all private and public instance attributes.
-
-         II.4.7.2 The request_select() method shall satisfy the following:
-
-            II.4.7.2.1 The request_select() method shall return False on success or True if an error is encountered.
-            II.4.7.2.2 The request_select() method shall log all success messages returned by the model's select() method to the RTK User log.
-            II.4.7.2.3 The request_select() method shall log all failure messages returned by the model's select() to the RTK Debug log.
-
-         II.4.7.3 The request_select_all() method shall satisfy the following:
-
-            II.4.7.3.1 The request_select_all() method shall return False on success or True if an error is encountered.
-            II.4.7.3.2 The request_select_all() method shall log all success messages returned by the model's select_all() method to the RTK User log.
-            II.4.7.3.3 The request_select_all() method shall log all failure messages returned by the model's select_all() to the RTK Debug log.
-
-         II.4.7.4 The request_insert() method shall satisfy the follwing:
-
-            II.4.7.4.1 The request_insert() method shall return False on success or True if an error is encountered.
-            II.4.7.4.2 The request_insert() method shall log all success messages returned by the model's insert() method to the RTK User log.
-            II.4.7.4.3 The request_insert() method shall log all failure messages returned by the model's insert() to the RTK Debug log.
-            II.4.7.4.4 The request_insert() method shall publish the 'inserted<Module>' message.
-
-         II.4.7.5 The request_delete() method shall satisfy the following:
-
-            II.4.7.5.1 The request_delete() method shall return False on success or True if an error is encountered.
-            II.4.7.5.2 The request_delete() method shall log all success messages returned by the model's delete() method to the RTK User log.
-            II.4.7.5.3 The request_delete() method shall log all failure messages returned by the model's delete() to the RTK Debug log.
-            II.4.7.5.4 The request_delete() method shall publish the 'deleted<Module>' message.
-
-         II.4.7.6 The request_update() method shall satisfy the following:
-
-            II.4.7.6.1 The request_update() method shall return False on success or True if an error is encountered.
-            II.4.7.6.2 The request_update() method shall log all success messages returned by the model's update() method to the RTK User log.
-            II.4.7.6.3 The request_update() method shall log all failure messages returned by the model's update() to the RTK Debug log.
-            II.4.7.6.4 The request_update() method shall publish the 'updated<Module>' message.
-
-         II.4.7.7 The request_update_all() method shall satisfy the following:
-
-            II.4.7.7.1 The request_save_update() method shall return False on success or True if an error is encountered.
-            II.4.7.7.2 The request_update_all() method shall log all success messages returned by the model's update_all() method to the RTK User log.
-            II.4.7.7.3 The request_update_all() method shall log all failure messages returned by the model's update_all() to the RTK Debug log.
-
-         II.4.7.8 In addition to those methods described in the previous sections, an RTK controller class can have other methods and functions as necessary to perform all anticipated tasks.
-
-            * request_calculate()
-            * request_calculate_availability()
-            * request_calculate_cost()
-            * request_calculate_hazard_rate()
-            * request_calculate_mtbf()
-            * request_calculate_reliability()
-
-            II.4.7.8.1 These methods and functions should return whatever is appropriate and necessary.
-
-   II.5 All (data) views shall satisfy the following:
-
-      II.5.1 There shall be a multi-window interface (MWI) consisting of three windows for the view.
-      II.5.2 There may be an optional single window interface (SWI) consisting of three regions for the view.
-      II.5.3 The windows (MWI) or regions (SWI) shall be referred to as the:
-
-         * ListBook
-         * ModuleBook
-         * WorkBook
-
-      II.5.4 Books shall be Python classes.
-      II.5.5 There shall be three different types of views:
-
-         * Listview
-         * Moduleview
-         * Workview
-
-      II.5.6 Views shall be Python classes.
-      II.5.7 Views shall be embedded in their appropriate Book.
-      II.5.8 Views shall present error, warning, and information messages to the user during runtime.  These messages may be similar to messages written to the logs by the controller, but are not required to be.  The intent is to provide the user with the most descriptive messages possible. 
-      II.5.9 The error, warning, or information dialog shall be launched by the method or function raising the error.
-      II.5.10 The View component shall provide Assistant classes for directed user data entry.
-      II.5.11 The ListBook shall satisfy the following:
-
-         II.5.11.1 The ListBook shall be a subclass of the gtk.Window().
-         II.5.11.2 The ListBook shall have the attributes summarized in the following table.
+    5. All (data) views shall satisfy the following:
+        1. There shall be a multi-window interface (MWI) consisting of three windows for the view.
+        2. There may be an optional single window interface (SWI) consisting of three regions for the view.
+        3. The windows (MWI) or regions (SWI) shall be referred to as the:
+            * ListBook
+            * ModuleBook
+            * WorkBook
+        4. Books shall be Python classes.
+        5. There shall be three different types of views:
+            * Listview
+            * Moduleview
+            * Workview
+        6. Views shall be Python classes.
+        7. Views shall be embedded in their appropriate Book.
+        8. Views shall present error, warning, and information messages to the user during runtime.  These messages may be similar to messages written to the logs by the controller, but are not required to be.  The intent is to provide the user with the most descriptive messages possible. 
+        9. The error, warning, or information dialog shall be launched by the method or function raising the error.
+        10. The View component shall provide Assistant classes for directed user data entry.
+        11. The ListBook shall satisfy the following:
+            * The ListBook shall be a subclass of the gtk.Window().
+            * The ListBook shall have the attributes summarized in the following table.
 
             ||   Attribute    ||           Purpose           ||    Default     ||
             ||     Name       ||                             ||     Value      ||
