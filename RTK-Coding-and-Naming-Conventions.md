@@ -21,13 +21,21 @@ The basic building blocks for the various components of the MVC architecture use
 * RTKDataController which provides the base controller for all RTK modules.
 * RTKBaseMatrix which provides the base matrix view for all RTK modules.
 * RTKBaseView which provides the base view for the List View, Module View, and Work View for all RTK modules.
+    * RTKListView extends the RTKBaseView to add common List View specific functionality.
+    * RTKModuleView extends the RTKBaseView to add common Module View specific functionality.
+    * RTKWorkView extends the RTKBaseView to add common Work View specific functionality.
 
-The RTK identifies each as belonging to the RTK project.
+The RTK identifies each as belonging to the RTK project.  An RTK module would be named \<Module\>DataModel (i.e., replace the RTK with the CamelCase name of the module).  Thus, the Revision data model, data controller, module view, and work view are defined as:
+
+    class RevisionDataModel(RTKDataModel):
+    class RevisionDataController(RTKDataController):
+    class RevisionModuleView(RTKModuleView):
+    class RevisionWorkView(RTKWorkView):
 
 "Custom" widgets used to display/manipulate information are derived from the widget toolkit (currently only pyGTK).  The resulting widgets have the same name as the base widget, with RTK prepended to indicate it is customized for use in RTK.  For example:
 
-* RTKEntry is the gtk.Entry() customized for RTK.
-* RTKLabel is the gtk.Label() customized for RTK.
-* RTKTreeView is the gtk.TreeView() customized for RTK.
+    * RTKEntry
+    * RTKLabel
+    * RTKTreeView
 
-"Customizing" the widgets provides a consistent look and feel to the RTK user interface more so than custom methods/functions.  
+"Customizing" the widgets provides a consistent look and feel to the RTK user interface more so than custom methods/functions.  However, some RTK widgets do contain custom methods.
