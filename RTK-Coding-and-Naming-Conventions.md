@@ -4,10 +4,10 @@ The Reliability ToolKit (RTK) follows the coding conventions outlined in PEP8 an
 
 Refer to PEP8 and PEP257 for detailed discussions of the coding conventions used by RTK.
 
-* RTK uses [yapf](https://github.com/google/yapf) to automatically format source code.
-* RTK uses [pylint](https://www.pylint.org/) to delint code and help find duplicate code for refactoring.
-* RTK uses [pycodestyle](https://github.com/PyCQA/pycodestyle) to check source code against PEP8 standards.
-* RTK uses [pydocstyle](https://github.com/PyCQA/pydocstyle) to check docstrings against PEP257 standards.
+* RTK recommends [yapf](https://github.com/google/yapf) to automatically format source code.
+* RTK recommends [pylint](https://www.pylint.org/) to delint code and help find duplicate code for refactoring.
+* RTK recommends [pycodestyle](https://github.com/PyCQA/pycodestyle) to check source code against PEP8 standards.
+* RTK recommends [pydocstyle](https://github.com/PyCQA/pydocstyle) to check docstrings against PEP257 standards.
 
 # Naming Conventions
 
