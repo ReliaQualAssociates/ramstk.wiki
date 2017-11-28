@@ -185,12 +185,12 @@ Release 1.6.0 is planning to add the following functionality:
 
 ***
 
-Release 2.0.0, the first major upgrade, currently has no scheduled release 
-date.  The planned additions for release 2.0.0 are graphical analyses.  These
-include:
+Release 2.0.0, the first major upgrade, currently has no scheduled release date.  The planned additions for release 2.0.0 are primarily graphical analyses.  These include:
 
 * RTK
     * Single Window Interface (SWI)
+    * Add Python 3 support
+    * Add PyGObject support
 * Requirements module
     * House of Quality
 * Hardware Module
@@ -198,15 +198,13 @@ include:
     * Fault tree analysis (FTA)
     * Markov analysis
 
-Reliability block diagrams and fault tree analysis are the top priority 
-graphical analyses.  Others will be included as time permits or will be added
-in subsequent releases.
+Reliability block diagrams and fault tree analysis are the top priority graphical analyses.  Others will be included as time permits or will be added in subsequent releases.
 
 ## Beyond Release 2.0.0
 
-Longer term 
+Longer term plans:
 
-* Provide GUI's for different toolkits.
+* Possibly provide GUI's for different toolkits.
     * Qt
     * wxWidgets
 * Additional database support.
