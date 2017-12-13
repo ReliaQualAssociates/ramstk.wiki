@@ -215,75 +215,59 @@ RTK stakeholders can provide their input by submitting a ticket.  Bug reports ar
             * The ListBook shall be a subclass of the gtk.Window().
             * The ListBook shall have the attributes summarized in the following table.
 
-            ||   Attribute    ||           Purpose           ||    Default     ||
-            ||     Name       ||                             ||     Value      ||
-            || notebook       || a gtk.Notebook() to contain || gtk.Notebook() ||
-            ||                || the Listviews.              ||                ||
+            | Attribute Name |                   Purpose                   |  Default Value  |
+            | :------------: | :------------------------------------------ | :-------------- |
+            | notebook       | a gtk.Notebook() to contain the List Views. | gtk.Notebook()  |
 
-         II.5.11.3 The ListBook shall have the following methods:
+            1. The ListBook shall have the following methods:
+                * \_\_init\_\_()
+                1. The \_\_init\_\_() method shall satisfy the following:
+                    * The \_\_init\_\_() method shall initialize all private and public instance attributes.
 
-            * __init__()
+        12. The ModuleBook shall satisfy the following:
+            * The ModuleBook shall be a subclass of the gtk.Window().
+            * The ModuleBook shall have the attributes summarized in the following table.
 
-            II.5.11.3.1 The __init__() method shall satisfy the following:
+            | Attribute Name |                    Purpose                    |  Default Value  |
+            | :------------: | :-------------------------------------------- | :-------------- |
+            | notebook       | a gtk.Notebook() to contain the Module Views. | gtk.Notebook()  |
 
-                II.5.11.3.1.1 The __init__() method shall initialize all private and public instance attributes.
+            1. The ModuleBook shall have the following methods:
+                * __init__()
+                1. The __init__() method shall satisfy the following:
+                    * The __init__() method shall initialize all private and public instance attributes.
 
-      II.5.12 The ModuleBook shall satisfy the following:
+        13. The WorkBook shall satisfy the following:
+            * The WorkBook shall be a subclass of the gtk.Window().
+            * The WorkBook shall have the attributes summarized in the following table.
 
-         II.5.12.1 The ModuleBook shall be a subclass of the gtk.Window().
-         II.5.12.2 The ModuleBook shall have the attributes summarized in the following table.
+            | Attribute Name |                    Purpose                    |  Default Value  |
+            | :------------: | :-------------------------------------------- | :-------------- |
+            | notebook       | a gtk.Notebook() to contain the Work Views.   | gtk.Notebook()  |
 
-            ||   Attribute    ||           Purpose           ||    Default     ||
-            ||     Name       ||                             ||     Value      ||
-            || notebook       || a gtk.Notebook() to contain || gtk.Notebook() ||
-            ||                || the Moduleviews.            ||                ||
+            1. The WorkBook shall have the following methods:
+                * __init__()
+      
+        14. ListViews shall satisfy the following:
+            * An RTK module may have zero or more ListViews.
+            * ListViews shall be a subclass of the gtk.ScrolledWindow().
+            * ListViews shall have, but are not limited to, the attributes summarized in the following table.
 
-         II.5.12.3 The ModuleBook shall have the following methods:
-
-            * __init__()
-
-            II.5.12.3.1 The __init__() method shall satisfy the following:
-
-                II.5.12.3.1.1 The __init__() method shall initialize all private and public instance attributes.
-
-      II.5.13 The WorkBook shall satisfy the following:
-
-         II.5.13.1 The WorkBook shall be a subclass of the gtk.Window().
-         II.5.13.2 The WorkBook shall have the attributes summarized in the following table.
-
-            ||   Attribute    ||           Purpose           ||    Default     ||
-            ||     Name       ||                             ||     Value      ||
-
-         II.5.13.3 The WorkBook shall have the following methods:
-
-            * __init__()
-
-      II.5.14 All ListViews shall satisfy the following:
-
-         II.5.14.1 An RTK module may have zero or more ListViews.
-         II.5.14.2 Listviews shall be a subclass of the gtk.ScrolledWindow().
-         II.5.14.3 ListViews shall have, but are not limited to, the attributes summarized in the following table.
-
-            ||   Attribute    ||           Purpose           ||    Default     ||
-            ||     Name       ||                             ||     Value      ||
-            || treeview       || a gtk.Treeview() to display || Assigned       ||
-            ||                || the flat or hierarchical    ||                ||
-            ||                || list of the <MODULE>'s      ||                ||
-            ||                || records in the RTK Program  ||                ||
-            ||                || database.                   ||                ||
-            || tab_label      || a gtk.HBox() containing the || Assigned       ||
-            ||                || following two widgets:      ||                ||
-            ||                ||                             ||                ||
-            ||                || * image: a gtk.Image() to   ||                ||
-            ||                ||   display the page's icon in||                ||
-            ||                ||   the RTK Listbook's        ||                ||
-            ||                ||   gtk.Notebook() tab.       ||                ||
-            ||                || * label: a gtk.Label() to   ||                ||
-            ||                ||   display the name of the   ||                ||
-            ||                ||   page in the RTK ListBook's||                ||
-            ||                ||   gtk.Notebook().           ||                ||
-            || _dtc_data_controller || The data controller used to || Assigned       ||
-            ||                || communicate with the model. ||                ||
+            | Attribute Name       |                    Purpose                    |  Default Value  |
+            | :------------------: | :-------------------------------------------- | :-------------- |
+            | treeview             | a gtk.Treeview() to display the flat or       | Assigned        |
+            |                      | hierarchical list of the <MODULE>'s records   |                 |
+            |                      | in the RTK Program database.                  |                 |
+            | tab_label            | a gtk.HBox() containing the following two     | Assigned        |
+            |                      | widgets:                                      |                 |
+            |                      | * image: a gtk.Image() to display the page's  |                 |
+            |                      |          icon in the RTK Listbook's           |                 |
+            |                      |          gtk.Notebook() tab.                  |                 |
+            |                      | * label: a gtk.Label() to display the name of |                 |
+            |                      |          the page in the RTK ListBook's       |                 |
+            |                      |          gtk.Notebook().                      |                 |
+            | _dtc_data_controller | The data controller used to communicate with  | Assigned        |
+            |                      | the data model.                               |                 |
 
          II.5.14.4 ListViews shall be used to display information related to the selected RTK module.  This information can be displayed in one of three ways:
 
