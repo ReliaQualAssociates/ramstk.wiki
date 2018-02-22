@@ -15,9 +15,7 @@ a reasonable release schedule:
     September 31, 2018 - Release 1.2.0
     December 31, 2018 - Release 1.3.0
 
-The following sections describe the current content planned for each release.  With 
-the exception of release 1.0.0, the planned functionality for each release is likely
-to change based on user feedback.
+The following sections describe the current content planned for each release.  The planned functionality for each release could change based on user feedback.  The master branch is, essentially, a prototype.  In other words, there's a lot of spaghetti (and a few meatballs) in there.  Most of the 1.0.0 through 1.3.0 releases is refactoring and cleaning up the code base.  New functionality is marked with (New!) and functionality that has already been refactored is marked by (In Test).  Release 1.4.0 and beyond should be all new functionality.  The schedule outlined below is determined in large part by the nature of the reliability consulting work I do through [ReliaQual Associates, LLC](http://www.reliaqual.com/).
 
 # Release 1.0.0
 
@@ -25,17 +23,17 @@ to change based on user feedback.
 
 In it's present state, RTK is considered alpha software.  GitHub projects are 
 created for each major or minor release.  The first public release is 1.0.0; see 
-the [Release 1.0.0 Project](https://github.com/weibullguy/rtk/projects) for the currently scheduled date for Release 1.0.0.  
+the [Release 1.0.0 Project](https://github.com/weibullguy/rtk/projects).
 
 This first public release will provide the following functionality:
 
-* Revision Module
+* Revision Module (In Test)
     * Failure definitions to use throughout the product's lifecycle
     * Usage profile definition
         * Mission
         * Mission phase
         * Environmental conditions expected during each mission phase
-* Function Module
+* Function Module (In Test)
     * Functional decomposition
     * Functional FMEA
         * Functional failure modes
@@ -45,7 +43,7 @@ This first public release will provide the following functionality:
     * Function/Hardware matrix; which hardware items implement each function
     * Function/Software matrix; which software items implement each function
     * Function/Development Testing matrix; which developmental test will verify each function
-* Requirements Module
+* Requirements Module (In Test)
     * Stakeholder input prioritization
     * Requirement development
     * Analysis of requirement for clarity, completeness, consistency, and verifiability
@@ -58,37 +56,25 @@ This first public release will provide the following functionality:
     * Hazards analysis
     * Hardware reliability predictions using various methods
         * Similar item analysis
-        * MIL-HDBK-217FN2 parts count
-        * MIL-HDBK-217FN2 parts stress
-        * NSWC-11
+        * MIL-HDBK-217FN2 parts count (In Test)
+        * MIL-HDBK-217FN2 parts stress (In Test)
     * (D)FMEA/FMECA
         * RPN
         * MIL-STD-1629A, Task 102
     * Physics of failure analysis
-        * Used for input for ALT design
+        * Used for input for ALT design (future feature)
         * Used for input for robust design analysis (future feature)
-* Software Module
-    * Risk analysis
-    * Test planning
-        * Identify most appropriate test techniques
-        * Based on risk, budget, or schedule
-    * Reliability estimation
-* Test Module
-    * Reliability growth
-        * Planning
-        * Feasibility
-        * Assessment
-* Validation Module
+* Validation Module (In Test)
     * Task description
     * Task acceptance value(s)
     * Task time
     * Task cost
     * Overall validation plan time/cost estimates
-* Incidents Module
-    * Incident description
-    * Incident chargeability
-    * Incident analysis
-    * Corrective action tracking
+
+## Release 1.1.0
+
+Release 1.1.0 is planning to add the following functionality:
+
 * Survival Analysis Module
     * Non-Parametric Methods
         * Kaplan-Meier (product limit)
@@ -109,38 +95,37 @@ This first public release will provide the following functionality:
         * Fisher Matrix
         * Likelihood
 
-## Release 1.1.0
-
-Release 1.1.0 is planning to add the following functionality:
-
-* RTK
-    * MySQL/MariaDB support
-* Hardware Module
-    * Reliability Centered Maintenance (RCM)
-
 ## Release 1.2.0
 
 Release 1.2.0 is planning to add the following functionality:
 
 * Test Module
-    * Accelerated Life Test (ALT)
+    * Reliability Growth Testing
         * Planning
         * Feasibility
         * Assessment
-* Survival Analysis Module
-    * Parametric Methods
-        * WeiBayes
-    * One- and two-sided confidence bounds
-        * Bootstrap
+    * Reliability Demonstration/Qualification Test (RDT/RQT) (New!)
+        * Planning
+        * Feasibility
+        * Assessment
+* Incidents Module
+    * Incident description
+    * Incident chargeability
+    * Incident analysis
+    * Corrective action tracking
 
 ## Release 1.3.0
 
 Release 1.3.0 is planning to add the following functionality:
 
-* Hardware Module
-    * PFMEA
+* Software Module
+    * Risk analysis
+    * Test planning
+        * Identify most appropriate test techniques
+        * Based on risk, budget, or schedule
+    * Reliability estimation
 * Test Module
-    * Environmental Stress Screening (ESS)
+    * Environmental Stress Screening (ESS) (New!)
         * Planning
         * Feasibility
         * Assessment
@@ -149,8 +134,20 @@ Release 1.3.0 is planning to add the following functionality:
 
 Release 1.4.0 is planning to add the following functionality:
 
+* Hardware Module
+    * Reliability Prediction
+        * NSWC-11 (New!)
+* Survival Analysis Module
+    * Parametric Methods (New!)
+        * WeiBayes
+    * One- and two-sided confidence bounds
+        * Bootstrap (New!)
 * Test Module
-    * Highly Accelerated Lift Test/Highly Accelerated Stress Screening (HALT/HASS)
+    * Accelerated Life Test (ALT) (New!)
+        * Planning
+        * Feasibility
+        * Assessment
+    * Highly Accelerated Lift Test/Highly Accelerated Stress Screening (HALT/HASS) (New!)
         * Planning
         * Feasibility
         * Assessment
@@ -159,12 +156,10 @@ Release 1.4.0 is planning to add the following functionality:
 
 Release 1.5.0 is planning to add the following functionality:
 
+* Hardware Module
+    * PFMEA (New!)
 * Test Module
-    * Reliability Demonstration/Qualification Test (RDT/RQT)
-        * Planning
-        * Feasibility
-        * Assessment
-    * Production Reliability Assessment Test (PRAT)
+    * Production Reliability Assessment Test (PRAT) (New!)
         * Planning
         * Feasibility
         * Assessment
@@ -173,13 +168,16 @@ Release 1.5.0 is planning to add the following functionality:
 
 Release 1.6.0 is planning to add the following functionality:
 
+* RTK
+    * MySQL/MariaDB support
 * Cost Analysis Module (NEW!)
     * Internal rate of return (IRR)
     * Net present value (NPV)
     * Future value (FV)
     * Payback
 * Hardware Module
-    * Robust design
+    * Reliability Centered Maintenance (RCM) (New!)
+    * Robust design (New!)
 
 # Release 2.0.0
 
@@ -204,7 +202,7 @@ Reliability block diagrams and fault tree analysis are the top priority graphica
 
 Longer term plans:
 
-* Possibly provide GUI's for different toolkits.
+* Possibly provide (or transition to a new) GUI's for different toolkits.
     * Qt
     * wxWidgets
 * Additional database support.
