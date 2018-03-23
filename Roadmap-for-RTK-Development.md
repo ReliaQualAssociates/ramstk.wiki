@@ -48,20 +48,20 @@ This first public release will provide the following functionality:
     * Requirement development
     * Analysis of requirement for clarity, completeness, consistency, and verifiability
 * Hardware Module
-    * Reliability allocation \& apportionment
+    * Reliability allocation \& apportionment (In Test)
         * Equal apportionment
         * AGREE apportionment
         * ARINC apportionment
         * Feasibility of Objectives
-    * Hazards analysis
-    * Hardware reliability predictions using various methods
+    * Hazards analysis (In Test)
+    * Hardware reliability predictions using various methods (In Test)
         * Similar item analysis
-        * MIL-HDBK-217F parts count (In Test)
-        * MIL-HDBK-217F parts stress (In Test)
+        * MIL-HDBK-217F parts count
+        * MIL-HDBK-217F parts stress
     * (D)FMEA/FMECA
         * RPN
         * MIL-STD-1629A, Task 102
-    * Physics of failure analysis
+    * Physics of failure analysis (In Test)
         * Used for input for ALT design (future feature)
         * Used for input for robust design analysis (future feature)
 * Validation Module (In Test)
