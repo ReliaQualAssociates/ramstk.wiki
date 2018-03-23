@@ -56,8 +56,8 @@ This first public release will provide the following functionality:
     * Hazards analysis
     * Hardware reliability predictions using various methods
         * Similar item analysis
-        * MIL-HDBK-217FN2 parts count (In Test)
-        * MIL-HDBK-217FN2 parts stress (In Test)
+        * MIL-HDBK-217F parts count (In Test)
+        * MIL-HDBK-217F parts stress (In Test)
     * (D)FMEA/FMECA
         * RPN
         * MIL-STD-1629A, Task 102
@@ -75,6 +75,10 @@ This first public release will provide the following functionality:
 
 Release 1.1.0 is planning to add the following functionality:
 
+* Hardware Module
+    * Hardware reliability predictions using various methods
+        * MIL-HDBK-217F Notice 1 and Notice 2 parts count (these update the base MIL-HDBK-217F analysis)
+        * MIL-HDBK-217F Notice 1 and Notice 2 parts stress (these update the base MIL-HDBK-217F analysis)
 * Survival Analysis Module
     * Non-Parametric Methods
         * Kaplan-Meier (product limit)
