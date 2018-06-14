@@ -3,17 +3,15 @@ version follows the pattern:
 
     MAJOR.MINOR.PATCH
 
-The RTK release cycle is based on calendar quarters with a minor release planned
-for each quarter.  Major releases will be timed to take the place of a minor
-release.  Patch releases occur when they are needed.  Releases are scheduled to 
-occur on the last Friday of the quarter with the exception of patch releases which
-will occur as soon as the release is ready. Thus, for 2018, the following would be 
-a reasonable release schedule:
+The RTK release cycle is based on calendar quarters with a minor release planned for each quarter.  Major releases will be timed to take the place of a minor release.  Patch releases occur when they are needed.  Releases are scheduled to 
+occur on the last Friday of the quarter with the exception of patch releases which will occur as soon as the release is ready. Thus, the following would be a reasonable release schedule:
 
-    March 30, 2018 - Release 1.0.0
-    June 29, 2018 - Release 1.1.0
-    September 31, 2018 - Release 1.2.0
-    December 31, 2018 - Release 1.3.0
+    September 28, 2018 - Release 1.0.0
+    December 28, 2018 - Release 1.1.0
+    March 29, 2019 - Release 1.2.0
+    June 28, 2019 - Release 1.3.0
+
+However, RTK development is being undertaken by a "one man band" and that one man has a full time job and full time social life, so these dates are likely to slip.
 
 The following sections describe the current content planned for each release.  The planned functionality for each release could change based on user feedback.  The master branch is, essentially, a prototype.  In other words, there's a lot of spaghetti (and a few meatballs) in there.  Most of the 1.0.0 through 1.3.0 releases is refactoring and cleaning up the code base.  New functionality is marked with (New!) and functionality that has already been refactored is marked by (In Test).  Release 1.4.0 and beyond should be all new functionality.  The schedule outlined below is determined in large part by the nature of the reliability consulting work I do through [ReliaQual Associates, LLC](http://www.reliaqual.com/).
 
