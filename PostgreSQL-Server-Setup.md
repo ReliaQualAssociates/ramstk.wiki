@@ -1,0 +1,1 @@
+Installing and configuring a postgresql server is really outside the scope of RAMSTK installation.  Your first resource should be the official postgresql documents.  Internet searches should provide you more assistance if needed.  This page contains instructions and hints for setting up a postgresql server to use with RAMSTK.  They may be helpful, but expect your mileage to vary.
