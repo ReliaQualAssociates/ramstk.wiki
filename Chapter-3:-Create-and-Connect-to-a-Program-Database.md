@@ -28,3 +28,9 @@ Now press the 'OK' button.  RAMSTK will create and connect to the new Program da
 ![New Program Database](https://github.com/ReliaQualAssociates/ramstk/blob/master/docs/user/figures/new_program_db_first_open.png)
 
 # Connecting to an Existing Program Database
+
+To connect to an existing RAMSTK Program database, press the open database button ![Open Program DB Button](https://github.com/ReliaQualAssociates/ramstk/blob/master/data/icons/32x32/document-open.png) second from the left on the tool bar.  Optionally, select File -> Open from the menu bar.  You will be presented with the Program database dialog.  All the fields will be filled in from the information in your RAMSTK.toml file.  The database name can be manually entered in the appropriate field or selected from the list at the bottom of the dialog.
+
+![Open Program Database](https://github.com/ReliaQualAssociates/ramstk/blob/master/docs/user/figures/open_program_db_dialog.png)
+
+Press the 'OK' button and RAMSTK will connect to the Program database.
