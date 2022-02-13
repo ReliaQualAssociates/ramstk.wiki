@@ -12,7 +12,7 @@ To perform the initial installation of RAMSTK, you'll need to get a copy of the 
     
 The other option is to clone the RAMSTK repository:
 
-    git clone
+    git clone https://github.com/ReliaQualAssociates/ramstk.git
     cd ramstk.git
 
 Once you have the source code, create a virtual environment.  The following instructions use pyenv to manage multiple python versions and poetry to manage virtual environments.  Refer to the pyenv and poetry documentation for specifics.  
@@ -34,4 +34,10 @@ Finally, install RAMSTK itself.  The default installation prefix is /usr/local o
 Upgrading RAMSTK only requires the installation of the RAMSTK application unless the release notes indicate a need to update or add auxiliary files.  Thus, the update can be made using pip.
 
     pip install -U --prefix=$VIRTUAL_ENV ramstk
+
+If you cloned the RAMSTK repository, you can upgrade RAMSTK to the latest version any time.
+
+    git switch master
+    git pull
+    make PREFIX=$VIRTUAL_ENV install.dev
 
