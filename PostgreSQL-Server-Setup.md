@@ -55,4 +55,6 @@ be assigned to no more than two people in your work group, a primary and backup,
 
 # RAMSTK Program Database Server
 
-The RAMSTK Program database server is the server where the databases for each development program are stored.
+The RAMSTK Program database server is the server where the databases for each development program are stored.  It is possible to have multiple Program database servers to choose from.  For example, an aerospace company might choose to keep their military program on one server while using a different server for their civil aircraft programs.  When creating a new or opening an existing Program database, the user will supply the necessary connection information.  This information can be saved to the user's RAMSTK.toml file so it doesn't need to be manually entered each time.
+
+The users accessing the RAMSTK Program database server need to have read/write access to all RAMSTK Program databases.  These instructions accomplish that, but finer control is possible using SQL commands.  That is beyond the scope of this guide, but see issue #
