@@ -1,22 +1,37 @@
 Installing and configuring a postgresql server is really outside the scope of RAMSTK installation.  Your first resource should be the official postgresql documents.  Internet searches should provide you more assistance if needed.  This page contains instructions and hints for setting up a postgresql server to use with RAMSTK.  They may be helpful, but expect your mileage to vary.
 
-# Creating the RAMSTK Site Database
+# RAMSTK Site Database Server
 
-The RAMSTK Site or Common database contains information that is not specific to a particular development program.  This includes such things as potential hazards, RPN definitions, component categories and subcategories, etc.  The following instructions should help you get a Site database setup with the user 'ramstk' as the owner.  The Site database should be installed on a machine that is accessible by all users rather than a local machine.  In the commands below, replace <SERVER> with the name of the central postgresql server housing the Site database.
+The RAMSTK Site or Common database contains information that is not specific to a particular development program.  This includes such things as potential hazards, RPN definitions, component categories and subcategories, etc.  The following instructions should help you get a Site database setup with the user 'ramstk' as the owner.  The Site database should be installed on a machine that is accessible by all users rather than a local machine.  In the commands below, replace `<SERVER>` with the name of the central postgresql server housing the Site database.
 
-1. First create the ramstk user.  In this example, the password for the ramstk user is also ramstk.
+Two users will be created to interact with the Site database.  A read only user called ramstk and a read/write user named ramstk_admin.  The ramstk user connects to the Site database every time someone launches the RAMSTK application and reads the common information from the Site database.  The ramstk\_admin user has the ability to add, modify, and delete records from the Site database.  It is recommended this user
+be assigned to no more than two people in your work group, a primary and backup, rather than allowing everyone in the group to be able to modify the information in the Site database.
+
+1. First create the ramstk and ramstk_admin users.  In this example, the password for the ramstk user is also ramstk.  The password for the ramstk_admin user is ramstk_admin.
 
     `psql -h <SERVER> -U postgres template1 -c "CREATE USER ramstk WITH PASSWORD 'ramstk';"`
 
+    `psql -h <SERVER> -U postgres template1 -c "CREATE USER ramstk_admin WITH PASSWORD 'ramstk_admin';"`
+
 2. Create the Site database.  The Site database must be named ramstk_common_ramstk.
 
-    `psql -h <SERVER> -U postgres template1 -c 'CREATE DATABASE ramstk_common_ramstk WITH OWNER postgres;'`
+    `psql -h <SERVER> -U postgres template1 -c 'CREATE DATABASE ramstk_common_ramstk WITH OWNER ramstk;'`
 
 3. Load the data into the ramstk_common_ramstk tables.  This sql is installed to the system data directory when RAMSTK is installed.  It is assumed RAMSTK was installed in /usr/local for this example.
 
     `psql -h <SERVER> -U postgres ramstk_common_ramstk < /usr/local/share/RAMSTK/postgres_common_db.sql`
 
-4. If RAMSTK is a new installation, launch RAMSTK.  You will be prompted to enter the Site database connection parameters.  Use the following:
+4. Grant permissions for the ramstk and ramstk_admin user to the ramstk_common_ramstk database.
+
+    `psql -h <SERVER> -U postgres ramstk_common_ramstk -c 'GRANT USAGE ON SCHEMA public TO ramstk;'`
+
+    `psql -h <SERVER> -U postgres ramstk_common_ramstk -c 'GRANT SELECT ON ALL TABLES IN SCHEMA public TO ramstk_admin;'`
+
+    `psql -h <SERVER> -U postgres ramstk_common_ramstk -c 'GRANT USAGE ON SCHEMA public TO ramstk_admin;'`
+
+    `psql -h <SERVER> -U postgres ramstk_common_ramstk -c 'GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO ramstk_admin;'`
+
+5. If RAMSTK is a new installation, launch RAMSTK.  You will be prompted to enter the Site database connection parameters.  Use the following:
 
 >     Dialect: postgres
 >     Server: <SERVER>
@@ -25,8 +40,8 @@ The RAMSTK Site or Common database contains information that is not specific to 
 >     User: ramstk
 >     Password: ramstk
 
-5. Click 'OK' to connect to the Site database and save the connection parameters to the Site configuration file.
-6. If this is **not** a new installation of RAMSTK, edit the Site.toml file found in /usr/local/share/RAMSTK with the information above.
+6. Click 'OK' to connect to the Site database and save the connection parameters to the Site configuration file.
+7. If this is **not** a new installation of RAMSTK, edit the Site.toml file found in /usr/local/share/RAMSTK with the updated Site database connection information.
 
 >     title = "RAMSTK Site Configuration"
 >
@@ -37,3 +52,7 @@ The RAMSTK Site or Common database contains information that is not specific to 
 >     database = "ramstk_common_ramstk"
 >     user = "ramstk"
 >     password = "ramstk"
+
+# RAMSTK Program Database Server
+
+The RAMSTK Program database server is the server where the databases for each development program are stored.
