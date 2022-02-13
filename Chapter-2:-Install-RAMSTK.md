@@ -1,0 +1,1 @@
+RAMSTK is installed using a Makefile.
