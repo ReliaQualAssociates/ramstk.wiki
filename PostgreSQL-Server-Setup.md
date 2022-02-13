@@ -57,4 +57,18 @@ be assigned to no more than two people in your work group, a primary and backup,
 
 The RAMSTK Program database server is the server where the databases for each development program are stored.  It is possible to have multiple Program database servers to choose from.  For example, an aerospace company might choose to keep their military program on one server while using a different server for their civil aircraft programs.  When creating a new or opening an existing Program database, the user will supply the necessary connection information.  This information can be saved to the user's RAMSTK.toml file so it doesn't need to be manually entered each time.
 
-The users accessing the RAMSTK Program database server need to have read/write access to all RAMSTK Program databases.  These instructions accomplish that, but finer control is possible using SQL commands.  That is beyond the scope of this guide, but see issue #951
+The users accessing the RAMSTK Program database server need to have read/write access to all RAMSTK Program databases.  These instructions accomplish that, but finer control is possible using SQL commands.  That is beyond the scope of this guide, but see [issue #951](https://github.com/ReliaQualAssociates/ramstk/issues/951#issue-1135007979).  In the commands below, replace `<SERVER>` with the name of the central postgresql server housing the Program databases.
+
+1. Add a RAMSTK analyst type user.
+
+    `psql -h <SERVER> -U postgres template1 -c "CREATE USER weibullguy WITH PASSWORD 'weibulldude';"`
+
+2. Grant the new user the privilege of creating databases on this server.
+
+    `psql -h <SERVER> -U postgres template1 -c "ALTER USER weibullguy CREATEDB;"`
+
+3. Change the default privileges to the new user.  This ensures this user will be able to manipulate any new RAMSTK Program databases.
+
+    `psql -h <SERVER> -U postgres template1 -c "ALTER DEFAULT PRIVILEGES FOR ROLE weibullguy GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO weibullguy;"`
+
+This will give us a RAMSTK analyst named weibullguy who can create new databases on `<SERVER>` and will have read/write access to them.  Keep in mind, this user will also have access to all databases on `<SERVER>`, even those created by other RAMSTK analysts.
