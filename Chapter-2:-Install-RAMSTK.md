@@ -6,8 +6,8 @@ Because RAMSTK is considered beta software, the instructions below presume insta
 
 To perform the initial installation of RAMSTK, you'll need to get a copy of the source code.  You can either download the source asset associated with the release you'd like to install:
 
-    wget 
-    tar -xf ramstk-0.15.14.tar.gz
+    wget https://github.com/ReliaQualAssociates/ramstk/archive/refs/tags/v0.15.14.tar.gz
+    tar -xf v0.15.14.tar.gz
     cd ramstk-0.15.14
     
 The other option is to clone the RAMSTK repository:
