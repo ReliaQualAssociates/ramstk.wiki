@@ -41,4 +41,4 @@ If you cloned the RAMSTK repository, you can upgrade RAMSTK to the latest versio
     git pull
     make PREFIX=$VIRTUAL_ENV install.dev
 
-Using the install target instead of the install.dev target will cause the Site database server configuration file to be overwritten.  You would need to repopulate and save the Site database server credentials the next time you executed RAMSTK.
+Using the `install` target instead of the `install.dev` target will cause the Site database server configuration file to be overwritten.  You would need to repopulate and save the Site database server credentials the next time you executed RAMSTK.
