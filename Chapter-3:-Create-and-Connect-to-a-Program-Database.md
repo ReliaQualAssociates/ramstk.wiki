@@ -1,3 +1,28 @@
+# Initial Launch of RAMSTK
+
+On the initial launch of RAMSTK after installation, RAMSTK detects that the Site database server connection information is not set.  You will be presented with a dialog similar to that shown below.
+
+![Common Database Dialog on First Run](https://github.com/ReliaQualAssociates/ramstk/blob/master/docs/user/figures/common_db_dialog_first_run.png)
+
+Fill in the information for the Site database server.  The following assumes the values in Chapter 2 were used when setting up the Site database server.
+
+* From the database dialect drop down, select postgres (this is the only option at the moment).
+* In the database server entry, enter the name of the Site database server.
+* In the RAMSTK user and RAMSTK password entries, enter ramstk.
+* Check the box next to 'Save Connection Parameters'.  This will update the Site.toml file and you will not be prompted to provide the Site database connection parameters again.
+
+![Common Database Dialog Filled Out](https://github.com/ReliaQualAssociates/ramstk/blob/master/docs/user/figures/common_db_dialog_first_run_filled.png)
+
+Now press the 'OK' button.  RAMSTK will connect to the Site database ramstk_common_ramstk and launch the main application.  You will be presented with a window similar to that below.
+
+![RAMSTK Initial Launch](https://github.com/ReliaQualAssociates/ramstk/blob/master/docs/user/figures/ramstk_launched.png)
+
 # Creating a New Program Database
+
+To create a new RAMSTK Program database, press the 
+
+![Program Database Dialog Create DB](https://github.com/ReliaQualAssociates/ramstk/blob/master/docs/user/figures/create_program_db_dialog.png)
+
+![New Program Database](https://github.com/ReliaQualAssociates/ramstk/blob/master/docs/user/figures/new_program_db_first_open.png)
 
 # Connecting to an Existing Program Database
